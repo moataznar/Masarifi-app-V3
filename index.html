@@ -7,7 +7,7 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>Ù…ØµØ§Ø±ÙŠÙÙŠ | Ù„ÙˆØ­Ø© Ø§Ù„ØªØ­ÙƒÙ… Ø§Ù„Ø´Ø®ØµÙŠØ©</title>
+    <title>مصاريفي | لوحة التحكم الشخصية</title>
     <style>
         :root {
             --bg-main: #f8fafc; --bg-card: #ffffff; --bg-subtle: #f1f5f9; --bg-input: #f8fafc;
@@ -187,17 +187,17 @@
 
     <div id="receiptSheet" class="modal-backdrop hidden" onclick="if(event.target===this)closeReceiptSheet()">
         <div class="modal-box">
-            <div style="font-size:15px;font-weight:900;margin-bottom:12px;text-align:center;">Ø¥Ø±ÙØ§Ù‚ ÙØ§ØªÙˆØ±Ø©</div>
-            <button type="button" class="sheet-btn btn-press" onclick="pickReceipt('camera')">ðŸ“· Ø§Ù„ØªÙ‚Ø§Ø· ØµÙˆØ±Ø© Ø¨Ø§Ù„ÙƒØ§Ù…ÙŠØ±Ø§</button>
-            <button type="button" class="sheet-btn btn-press" onclick="pickReceipt('gallery')">ðŸ–¼ï¸ Ø§Ø®ØªÙŠØ§Ø± Ù…Ù† Ø§Ù„Ù…Ø¹Ø±Ø¶</button>
-            <button type="button" class="sheet-btn btn-press" style="margin-bottom:0;color:var(--text-muted);" onclick="closeReceiptSheet()">Ø¥Ù„ØºØ§Ø¡</button>
+            <div style="font-size:15px;font-weight:900;margin-bottom:12px;text-align:center;">إرفاق فاتورة</div>
+            <button type="button" class="sheet-btn btn-press" onclick="pickReceipt('camera')">📷 التقاط صورة بالكاميرا</button>
+            <button type="button" class="sheet-btn btn-press" onclick="pickReceipt('gallery')">🖼️ اختيار من المعرض</button>
+            <button type="button" class="sheet-btn btn-press" style="margin-bottom:0;color:var(--text-muted);" onclick="closeReceiptSheet()">إلغاء</button>
         </div>
     </div>
     <div id="receiptView" class="modal-backdrop hidden" onclick="if(event.target===this)closeReceiptView()">
         <div class="modal-box" style="max-width:480px;">
-            <div id="receiptViewLoading" style="text-align:center;padding:24px;font-size:13px;color:var(--text-muted);">Ø¬Ø§Ø±ÙŠ ØªØ­Ù…ÙŠÙ„ Ø§Ù„ÙØ§ØªÙˆØ±Ø©...</div>
-            <img id="receiptViewImg" class="hidden" alt="Ø§Ù„ÙØ§ØªÙˆØ±Ø©">
-            <button type="button" class="sheet-btn btn-press" style="margin:12px 0 0;" onclick="closeReceiptView()">Ø¥ØºÙ„Ø§Ù‚</button>
+            <div id="receiptViewLoading" style="text-align:center;padding:24px;font-size:13px;color:var(--text-muted);">جاري تحميل الفاتورة...</div>
+            <img id="receiptViewImg" class="hidden" alt="الفاتورة">
+            <button type="button" class="sheet-btn btn-press" style="margin:12px 0 0;" onclick="closeReceiptView()">إغلاق</button>
         </div>
     </div>
 
@@ -206,11 +206,11 @@
             <div class="auth-icon">
                 <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
             </div>
-            <h1>Ù…ØµØ§Ø±ÙŠÙÙŠ</h1>
-            <p>Ø³Ø¬Ù‘Ù„ Ù…ØµØ§Ø±ÙŠÙÙƒ Ø¨Ø§Ù„ØµÙˆØª Ø£Ùˆ Ø§Ù„ÙƒØªØ§Ø¨Ø©ØŒ ÙˆØ¨ÙŠØ§Ù†Ø§ØªÙƒ Ø¨ØªØªØ­ÙØ¸ ÙÙŠ Google Drive Ø§Ù„Ø®Ø§Øµ Ø¨ÙŠÙƒ Ø£Ù†ØªØŒ ÙˆÙ…Ø­Ø¯Ø´ ØºÙŠØ±Ùƒ ÙŠÙ‚Ø¯Ø± ÙŠÙˆØµÙ„Ù‡Ø§.</p>
+            <h1>مصاريفي</h1>
+            <p>سجّل مصاريفك بالصوت أو الكتابة، وبياناتك بتتحفظ في Google Drive الخاص بيك أنت، ومحدش غيرك يقدر يوصلها.</p>
             <button type="button" id="googleSignInBtn" class="google-btn btn-press">
                 <svg width="20" height="20" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
-                <span id="googleSignInText">ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø¯Ø®ÙˆÙ„ Ø¨Ø­Ø³Ø§Ø¨ Google</span>
+                <span id="googleSignInText">تسجيل الدخول بحساب Google</span>
             </button>
         </div>
     </div>
@@ -222,11 +222,11 @@
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
                 </div>
                 <div>
-                    <h1>Ù…ØµØ§Ø±ÙŠÙÙŠ</h1>
-                    <p id="userGreeting">Ø£Ù‡Ù„Ø§Ù‹ Ø¨Ùƒ ðŸ‘‹</p>
+                    <h1>مصاريفي</h1>
+                    <p id="userGreeting">أهلاً بك 👋</p>
                 </div>
             </div>
-            <button id="themeToggle" class="icon-btn btn-press" aria-label="ØªØºÙŠÙŠØ± Ø§Ù„Ù…Ø¸Ù‡Ø±">
+            <button id="themeToggle" class="icon-btn btn-press" aria-label="تغيير المظهر">
                 <svg id="iconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
                 <svg id="iconSun" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
             </button>
@@ -236,103 +236,103 @@
             <section id="tab-entry">
                 <div class="summary-banner">
                     <div>
-                        <div class="label">Ø¥Ø¬Ù…Ø§Ù„ÙŠ Ù…ØµØ§Ø±ÙŠÙ Ø§Ù„Ø´Ù‡Ø± Ø§Ù„Ø­Ø§Ù„ÙŠ</div>
-                        <div class="val"><span id="headerMonthTotal">0</span> <span style="font-size:13px;font-weight:700;">Ø¬.Ù…</span></div>
+                        <div class="label">إجمالي مصاريف الشهر الحالي</div>
+                        <div class="val"><span id="headerMonthTotal">0</span> <span style="font-size:13px;font-weight:700;">ج.م</span></div>
                         <div id="headerMonthRange" class="summary-sub hidden"></div>
                     </div>
                     <button type="button" onclick="switchTab('analytics')" class="cta btn-press">
-                        <span>Ø§Ù„ØªØ­Ù„ÙŠÙ„Ø§Øª</span>
+                        <span>التحليلات</span>
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
                     </button>
                 </div>
 
                 <div id="fixedExpensesCard" class="card hidden">
                     <div class="section-head">
-                        <h2>ðŸ“Œ Ù…ØµØ§Ø±ÙŠÙ Ø«Ø§Ø¨ØªØ© (Ø§Ù„Ù…ØªØ¨Ù‚ÙŠ Ù‡Ø°Ø§ Ø§Ù„Ø´Ù‡Ø±)</h2>
-                        <span id="fixedRemainingBadge" style="font-size:11px;font-weight:800;color:var(--primary);">0 Ù…ØªØ¨Ù‚ÙŠ</span>
+                        <h2>📌 مصاريف ثابتة (المتبقي هذا الشهر)</h2>
+                        <span id="fixedRemainingBadge" style="font-size:11px;font-weight:800;color:var(--primary);">0 متبقي</span>
                     </div>
                     <div id="fixedExpensesEntryList" class="fixed-chips"></div>
                     <div id="fixedSelectedBanner" class="fixed-selected-banner hidden">
-                        <span id="fixedSelectedText">ØªÙ… Ø§Ø®ØªÙŠØ§Ø± Ù…ØµØ±ÙˆÙ Ø«Ø§Ø¨Øª â€” Ø¹Ø¯Ù‘Ù„ Ø§Ù„Ù…Ø¨Ù„Øº Ø¥Ù† Ù„Ø²Ù… ÙˆØ§Ø¶ØºØ· "Ø¥Ø¶Ø§ÙØ© Ø§Ù„Ù…ØµØ±ÙˆÙ"</span>
-                        <button type="button" onclick="clearSelectedFixedExpense()">Ø¥Ù„ØºØ§Ø¡</button>
+                        <span id="fixedSelectedText">تم اختيار مصروف ثابت — عدّل المبلغ إن لزم واضغط "إضافة المصروف"</span>
+                        <button type="button" onclick="clearSelectedFixedExpense()">إلغاء</button>
                     </div>
                 </div>
 
                 <div class="card voice-card">
                     <div class="voice-header">
-                        <div class="voice-title">ðŸŽ™ï¸ ØªØ³Ø¬ÙŠÙ„ Ø¨Ø§Ù„ØµÙˆØª Ø£Ùˆ Ø¬Ù…Ù„Ø© Ø³Ø±ÙŠØ¹Ø©</div>
+                        <div class="voice-title">🎙️ تسجيل بالصوت أو جملة سريعة</div>
                         <label class="auto-save-toggle">
                             <input type="checkbox" id="autoSaveVoiceCheck">
-                            <span>Ø­ÙØ¸ ØªÙ„Ù‚Ø§Ø¦ÙŠ</span>
+                            <span>حفظ تلقائي</span>
                         </label>
                     </div>
                     <button type="button" id="micBtn" onclick="toggleVoiceRecognition()" class="mic-btn btn-press">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
-                        <span id="micBtnText">Ø§Ø¶ØºØ· ÙˆØªÙƒÙ„Ù… Ø¨Ø§Ù„Ø¹Ø§Ù…ÙŠØ©</span>
+                        <span id="micBtnText">اضغط وتكلم بالعامية</span>
                     </button>
                     <div class="smart-input-box">
-                        <input type="text" id="smartTextInput" class="smart-input" placeholder="Ù…Ø«Ø§Ù„: Ø§Ø´ØªØ±ÙŠØª Ø¨ 250 Ø¬Ù†ÙŠÙ‡ Ø£ÙƒÙ„ Ø§Ù„Ù†Ù‡Ø§Ø±Ø¯Ù‡" onkeydown="if(event.key==='Enter'){ event.preventDefault(); handleSmartInput(false); }">
-                        <button type="button" onclick="handleSmartInput(false)" class="parse-btn btn-press">ØªØ­Ù„ÙŠÙ„ ÙˆØªØ¹Ø¨Ø¦Ø©</button>
+                        <input type="text" id="smartTextInput" class="smart-input" placeholder="مثال: اشتريت ب 250 جنيه أكل النهارده" onkeydown="if(event.key==='Enter'){ event.preventDefault(); handleSmartInput(false); }">
+                        <button type="button" onclick="handleSmartInput(false)" class="parse-btn btn-press">تحليل وتعبئة</button>
                     </div>
                     <div id="parseFeedback" class="parse-feedback hidden"></div>
                 </div>
 
                 <div class="card">
                     <div class="amount-wrapper">
-                        <label for="amountInput" class="amount-label">Ø§Ù„Ù…Ø¨Ù„Øº Ø§Ù„Ù…Ø¯ÙÙˆØ¹ (Ø¬.Ù…)</label>
+                        <label for="amountInput" class="amount-label">المبلغ المدفوع (ج.م)</label>
                         <input type="number" id="amountInput" inputmode="decimal" placeholder="0" class="amount-input">
-                        <span class="currency-tag">Ø¬.Ù…</span>
+                        <span class="currency-tag">ج.م</span>
                     </div>
                     <div class="quick-chips">
                         <button type="button" onclick="addQuickAmount(50)" class="chip btn-press">+50</button>
                         <button type="button" onclick="addQuickAmount(100)" class="chip btn-press">+100</button>
                         <button type="button" onclick="addQuickAmount(200)" class="chip btn-press">+200</button>
                         <button type="button" onclick="addQuickAmount(500)" class="chip btn-press">+500</button>
-                        <button type="button" onclick="clearAmount()" class="chip clear btn-press">Ù…Ø³Ø­</button>
+                        <button type="button" onclick="clearAmount()" class="chip clear btn-press">مسح</button>
                     </div>
                 </div>
 
                 <div class="section-head">
-                    <h2>Ø§Ø®ØªØ± Ø§Ù„Ù‚Ø·Ø§Ø¹</h2>
-                    <span id="selectedCategoryLabel" style="font-size:12px;font-weight:800;color:var(--primary);">Ø§Ù„Ø£ÙƒÙ„ ÙˆØ§Ù„Ø´Ø±Ø¨</span>
+                    <h2>اختر القطاع</h2>
+                    <span id="selectedCategoryLabel" style="font-size:12px;font-weight:800;color:var(--primary);">الأكل والشرب</span>
                 </div>
                 <div id="categoryGrid" class="category-grid"></div>
 
                 <div class="card">
                     <div class="form-group">
-                        <label for="noteInput" class="form-label">Ù…Ù„Ø§Ø­Ø¸Ø© Ø³Ø±ÙŠØ¹Ø© (Ø§Ø®ØªÙŠØ§Ø±ÙŠ)</label>
-                        <input type="text" id="noteInput" class="form-control" placeholder="Ù…Ø«Ù„Ø§Ù‹: ØªÙ…Ø±ÙŠÙ† ØªÙ†Ø³ Ø§Ù„Ø£ÙˆÙ„Ø§Ø¯ØŒ Ø·Ù„Ø¨Ø§Øª Ø§Ù„Ø¨ÙŠØª...">
+                        <label for="noteInput" class="form-label">ملاحظة سريعة (اختياري)</label>
+                        <input type="text" id="noteInput" class="form-control" placeholder="مثلاً: تمرين تنس الأولاد، طلبات البيت...">
                     </div>
                     <div class="form-group">
-                        <label class="form-label">ØµÙˆØ±Ø© Ø§Ù„ÙØ§ØªÙˆØ±Ø© (Ø§Ø®ØªÙŠØ§Ø±ÙŠ)</label>
+                        <label class="form-label">صورة الفاتورة (اختياري)</label>
                         <div class="receipt-actions">
                             <button type="button" id="attachReceiptBtn" onclick="openReceiptSheet()" class="receipt-btn btn-press">
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/></svg>
-                                <span>Ø¥Ø±ÙØ§Ù‚ ÙØ§ØªÙˆØ±Ø©</span>
+                                <span>إرفاق فاتورة</span>
                             </button>
                             <div id="receiptPreview" class="receipt-preview">
-                                <img id="receiptPreviewImg" alt="Ø§Ù„ÙØ§ØªÙˆØ±Ø©">
-                                <button type="button" onclick="clearPendingReceipt()" class="receipt-remove btn-press">Ø¥Ø²Ø§Ù„Ø©</button>
+                                <img id="receiptPreviewImg" alt="الفاتورة">
+                                <button type="button" onclick="clearPendingReceipt()" class="receipt-remove btn-press">إزالة</button>
                             </div>
                         </div>
                         <input type="file" id="receiptCameraInput" accept="image/*" capture="environment" class="hidden" style="display:none">
                         <input type="file" id="receiptGalleryInput" accept="image/*" class="hidden" style="display:none">
                     </div>
                     <div class="form-group">
-                        <label for="dateInput" class="form-label">ØªØ§Ø±ÙŠØ® Ø§Ù„Ù…Ø¹Ø§Ù…Ù„Ø©</label>
+                        <label for="dateInput" class="form-label">تاريخ المعاملة</label>
                         <input type="date" id="dateInput" class="form-control">
                     </div>
                 </div>
 
                 <button type="button" id="saveExpenseBtn" onclick="saveExpense()" class="submit-btn btn-press">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
-                    <span>Ø¥Ø¶Ø§ÙØ© Ø§Ù„Ù…ØµØ±ÙˆÙ</span>
+                    <span>إضافة المصروف</span>
                 </button>
 
                 <div class="card">
                     <div class="section-head">
-                        <h2>Ø¢Ø®Ø± Ù…Ø¹Ø§Ù…Ù„Ø§Øª Ø§Ù„ÙŠÙˆÙ…</h2>
-                        <span id="todayCountBadge" style="font-size:11px;font-weight:700;color:var(--text-muted);">0 Ø¹Ù…Ù„ÙŠØ©</span>
+                        <h2>آخر معاملات اليوم</h2>
+                        <span id="todayCountBadge" style="font-size:11px;font-weight:700;color:var(--text-muted);">0 عملية</span>
                     </div>
                     <div id="todayRecentList" class="tx-list"></div>
                 </div>
@@ -340,146 +340,146 @@
 
             <section id="tab-analytics" class="hidden">
                 <div class="filter-row">
-                    <button type="button" data-period="today" class="filter-pill btn-press">Ø§Ù„ÙŠÙˆÙ…</button>
-                    <button type="button" data-period="week" class="filter-pill btn-press">Ù‡Ø°Ø§ Ø§Ù„Ø£Ø³Ø¨ÙˆØ¹</button>
-                    <button type="button" data-period="month" class="filter-pill active btn-press">Ù‡Ø°Ø§ Ø§Ù„Ø´Ù‡Ø±</button>
-                    <button type="button" data-period="year" class="filter-pill btn-press">Ù‡Ø°Ù‡ Ø§Ù„Ø³Ù†Ø©</button>
-                    <button type="button" data-period="all" class="filter-pill btn-press">Ø§Ù„ÙƒÙ„</button>
+                    <button type="button" data-period="today" class="filter-pill btn-press">اليوم</button>
+                    <button type="button" data-period="week" class="filter-pill btn-press">هذا الأسبوع</button>
+                    <button type="button" data-period="month" class="filter-pill active btn-press">هذا الشهر</button>
+                    <button type="button" data-period="year" class="filter-pill btn-press">هذه السنة</button>
+                    <button type="button" data-period="all" class="filter-pill btn-press">الكل</button>
                 </div>
                 <div id="analyticsPeriodNote" class="period-note hidden"></div>
                 <div class="kpi-grid">
-                    <div class="kpi-card"><div class="kpi-label">Ø¥Ø¬Ù…Ø§Ù„ÙŠ Ø§Ù„ØµØ±Ù</div><div id="kpiTotal" class="kpi-val">0 Ø¬.Ù…</div></div>
-                    <div class="kpi-card"><div class="kpi-label">Ø£Ø¹Ù„Ù‰ Ù‚Ø·Ø§Ø¹ ØµØ±ÙØ§Ù‹</div><div id="kpiTopCategory" class="kpi-val" style="font-size:14px;">-</div></div>
-                    <div class="kpi-card"><div class="kpi-label">Ù…ØªÙˆØ³Ø· Ø§Ù„ØµØ±Ù Ø§Ù„ÙŠÙˆÙ…ÙŠ</div><div id="kpiDailyAvg" class="kpi-val" style="color:var(--accent);">0 Ø¬.Ù…</div></div>
-                    <div class="kpi-card"><div class="kpi-label">Ø¹Ø¯Ø¯ Ø§Ù„Ù…Ø¹Ø§Ù…Ù„Ø§Øª</div><div id="kpiCount" class="kpi-val" style="color:var(--text-main);">0</div></div>
+                    <div class="kpi-card"><div class="kpi-label">إجمالي الصرف</div><div id="kpiTotal" class="kpi-val">0 ج.م</div></div>
+                    <div class="kpi-card"><div class="kpi-label">أعلى قطاع صرفاً</div><div id="kpiTopCategory" class="kpi-val" style="font-size:14px;">-</div></div>
+                    <div class="kpi-card"><div class="kpi-label">متوسط الصرف اليومي</div><div id="kpiDailyAvg" class="kpi-val" style="color:var(--accent);">0 ج.م</div></div>
+                    <div class="kpi-card"><div class="kpi-label">عدد المعاملات</div><div id="kpiCount" class="kpi-val" style="color:var(--text-main);">0</div></div>
                 </div>
                 <div class="card">
                     <div class="section-head">
-                        <h2>ØªÙˆØ²ÙŠØ¹ Ø§Ù„Ù…ØµØ±ÙˆÙØ§Øª</h2>
+                        <h2>توزيع المصروفات</h2>
                         <div class="chart-toggle">
-                            <button type="button" id="chartTypeDoughnut" class="active" onclick="setChartType('doughnut')">Ø¯Ø§Ø¦Ø±ÙŠ</button>
-                            <button type="button" id="chartTypeBar" onclick="setChartType('bar')">Ø£Ø¹Ù…Ø¯Ø©</button>
+                            <button type="button" id="chartTypeDoughnut" class="active" onclick="setChartType('doughnut')">دائري</button>
+                            <button type="button" id="chartTypeBar" onclick="setChartType('bar')">أعمدة</button>
                         </div>
                     </div>
                     <div id="chartContainer" class="chart-container"></div>
-                    <div style="font-size:11px;color:var(--text-muted);margin-bottom:8px;font-weight:700;">Ø§Ø¶ØºØ· Ø¹Ù„Ù‰ Ø£ÙŠ Ù‚Ø·Ø§Ø¹ Ù„ØªØµÙÙŠØ© Ù…Ø¹Ø§Ù…Ù„Ø§ØªÙ‡ Ø¨Ø§Ù„Ø£Ø³ÙÙ„:</div>
+                    <div style="font-size:11px;color:var(--text-muted);margin-bottom:8px;font-weight:700;">اضغط على أي قطاع لتصفية معاملاته بالأسفل:</div>
                     <div id="categoryBreakdownList" style="display:flex;flex-direction:column;gap:6px;"></div>
                 </div>
                 <div class="card">
                     <div class="section-head">
-                        <h2 id="txListHeading">Ø³Ø¬Ù„ Ø§Ù„Ù…Ø¹Ø§Ù…Ù„Ø§Øª</h2>
+                        <h2 id="txListHeading">سجل المعاملات</h2>
                         <div style="display:flex;align-items:center;gap:6px;">
-                            <button type="button" id="clearCatFilterBtn" onclick="clearCategoryFilter()" class="hidden" style="font-size:11px;font-weight:800;color:var(--danger);background:var(--danger-light);padding:2px 8px;border-radius:6px;border:none;cursor:pointer;">Ø¥Ù„ØºØ§Ø¡ Ø§Ù„ÙÙ„ØªØ± âœ•</button>
-                            <span id="listCountBadge" style="font-size:11px;font-weight:700;color:var(--text-muted);">0 Ø¹Ù…Ù„ÙŠØ©</span>
+                            <button type="button" id="clearCatFilterBtn" onclick="clearCategoryFilter()" class="hidden" style="font-size:11px;font-weight:800;color:var(--danger);background:var(--danger-light);padding:2px 8px;border-radius:6px;border:none;cursor:pointer;">إلغاء الفلتر ✕</button>
+                            <span id="listCountBadge" style="font-size:11px;font-weight:700;color:var(--text-muted);">0 عملية</span>
                         </div>
                     </div>
-                    <div class="form-group"><input type="text" id="searchTxInput" class="form-control" placeholder="ðŸ” Ø§Ø¨Ø­Ø« ÙÙŠ Ø§Ù„Ù…Ù„Ø§Ø­Ø¸Ø§Øª Ø£Ùˆ Ø§Ù„Ù‚Ø·Ø§Ø¹..." oninput="renderAnalytics()"></div>
+                    <div class="form-group"><input type="text" id="searchTxInput" class="form-control" placeholder="🔍 ابحث في الملاحظات أو القطاع..." oninput="renderAnalytics()"></div>
                     <div id="transactionsList" class="tx-list" style="max-height:420px;overflow-y:auto;"></div>
                 </div>
             </section>
 
             <section id="tab-data" class="hidden">
                 <div class="card">
-                    <h2 style="font-size:15px;font-weight:900;margin-bottom:4px;">Ø­Ø³Ø§Ø¨Ùƒ Ø§Ù„Ø´Ø®ØµÙŠ</h2>
-                    <p id="accountEmailText" style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">Ù…ØªØµÙ„ Ø¹Ø¨Ø± Ø­Ø³Ø§Ø¨ Google</p>
+                    <h2 style="font-size:15px;font-weight:900;margin-bottom:4px;">حسابك الشخصي</h2>
+                    <p id="accountEmailText" style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">متصل عبر حساب Google</p>
                     <div class="smart-input-box" style="margin-bottom:12px;">
-                        <input type="text" id="customNameInput" class="smart-input" placeholder="Ø§ÙƒØªØ¨ Ø§Ø³Ù…Ùƒ Ù„ÙŠØ¸Ù‡Ø± ÙÙŠ Ø§Ù„ØªØ±Ø­ÙŠØ¨...">
-                        <button type="button" onclick="saveCustomUserName()" class="parse-btn btn-press">Ø­ÙØ¸ Ø§Ù„Ø§Ø³Ù…</button>
+                        <input type="text" id="customNameInput" class="smart-input" placeholder="اكتب اسمك ليظهر في الترحيب...">
+                        <button type="button" onclick="saveCustomUserName()" class="parse-btn btn-press">حفظ الاسم</button>
                     </div>
                     <button type="button" id="signOutBtn" class="action-tile neutral btn-press" style="margin:0;padding:11px 14px;color:var(--danger);border-color:rgba(225,29,72,0.3);">
-                        <span style="font-size:12px;font-weight:800;">ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø®Ø±ÙˆØ¬ Ù…Ù† Ø§Ù„Ø­Ø³Ø§Ø¨</span>
+                        <span style="font-size:12px;font-weight:800;">تسجيل الخروج من الحساب</span>
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
                     </button>
                 </div>
                 <div class="card">
-                    <h2 style="font-size:15px;font-weight:900;margin-bottom:4px;">Ø§Ù„Ù†Ø³Ø® Ø§Ù„Ø§Ø­ØªÙŠØ§Ø·ÙŠ ÙˆØªØµØ¯ÙŠØ± Ø§Ù„Ø¨ÙŠØ§Ù†Ø§Øª</h2>
-                    <p style="font-size:12px;color:var(--text-muted);margin-bottom:14px;">Ø¨ÙŠØ§Ù†Ø§ØªÙƒ Ù…Ø­ÙÙˆØ¸Ø© Ø³Ø­Ø§Ø¨ÙŠØ§Ù‹ ÙˆÙ…Ø´ÙØ±Ø© Ù„Ø­Ø³Ø§Ø¨Ùƒ ÙÙ‚Ø·.</p>
+                    <h2 style="font-size:15px;font-weight:900;margin-bottom:4px;">النسخ الاحتياطي وتصدير البيانات</h2>
+                    <p style="font-size:12px;color:var(--text-muted);margin-bottom:14px;">بياناتك محفوظة سحابياً ومشفرة لحسابك فقط.</p>
                     <button type="button" onclick="exportToCSV()" class="action-tile emerald btn-press">
-                        <div><div style="font-size:14px;font-weight:800;">ØªØµØ¯ÙŠØ± Ø¥Ù„Ù‰ Excel (CSV)</div><div style="font-size:11px;opacity:0.9;">ÙŠØ¯Ø¹Ù… Ø§Ù„Ø¹Ø±Ø¨ÙŠØ© Ø¨Ø§Ù„ÙƒØ§Ù…Ù„</div></div>
+                        <div><div style="font-size:14px;font-weight:800;">تصدير إلى Excel (CSV)</div><div style="font-size:11px;opacity:0.9;">يدعم العربية بالكامل</div></div>
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                     </button>
                     <button type="button" onclick="exportToJSON()" class="action-tile neutral btn-press">
-                        <div><div style="font-size:14px;font-weight:800;">ØªØµØ¯ÙŠØ± Ù†Ø³Ø®Ø© Ø§Ø­ØªÙŠØ§Ø·ÙŠØ© (JSON)</div></div>
+                        <div><div style="font-size:14px;font-weight:800;">تصدير نسخة احتياطية (JSON)</div></div>
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
                     </button>
                     <label class="action-tile neutral btn-press" style="cursor:pointer;">
-                        <div><div style="font-size:14px;font-weight:800;">Ø§Ø³ØªÙŠØ±Ø§Ø¯ Ø¨ÙŠØ§Ù†Ø§Øª (CSV Ø£Ùˆ JSON)</div></div>
+                        <div><div style="font-size:14px;font-weight:800;">استيراد بيانات (CSV أو JSON)</div></div>
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                         <input type="file" id="importFileInput" accept=".csv,.json" class="hidden" onchange="importDataFile(event)">
                     </label>
                 </div>
                 <div class="card">
-                    <h3 style="font-size:14px;font-weight:800;margin-bottom:8px;">Ø¥Ø¯Ø§Ø±Ø© Ø§Ù„Ø¨ÙŠØ§Ù†Ø§Øª Ø§Ù„ØªØ¬Ø±ÙŠØ¨ÙŠØ© ÙˆØ§Ù„Ù…Ø³Ø­</h3>
+                    <h3 style="font-size:14px;font-weight:800;margin-bottom:8px;">إدارة البيانات التجريبية والمسح</h3>
                     <div style="display:flex;flex-direction:column;gap:8px;">
-                        <button type="button" onclick="restoreSampleData()" class="action-tile neutral btn-press" style="margin:0;padding:11px 14px;"><span style="font-size:12px;font-weight:800;">+ Ø¥Ø¶Ø§ÙØ© Ø£Ù…Ø«Ù„Ø© ØªØ¬Ø±ÙŠØ¨ÙŠØ© Ù„Ù„Ù…Ø¹Ø§ÙŠÙ†Ø©</span></button>
-                        <button type="button" onclick="openConfirmModal('clearSample')" class="action-tile neutral btn-press" style="margin:0;padding:11px 14px;color:var(--warning);border-color:rgba(217,119,6,0.3);"><span style="font-size:12px;font-weight:800;">Ù…Ø³Ø­ Ø§Ù„Ø¨ÙŠØ§Ù†Ø§Øª Ø§Ù„ØªØ¬Ø±ÙŠØ¨ÙŠØ© ÙÙ‚Ø·</span></button>
-                        <button type="button" onclick="openConfirmModal('clearAll')" class="action-tile neutral btn-press" style="margin:0;padding:11px 14px;color:var(--danger);border-color:rgba(225,29,72,0.3);"><span style="font-size:12px;font-weight:800;">Ù…Ø³Ø­ Ø¬Ù…ÙŠØ¹ Ø§Ù„Ø¨ÙŠØ§Ù†Ø§Øª ÙˆØ§Ù„Ø¨Ø¯Ø¡ Ù…Ù† Ø§Ù„ØµÙØ±</span></button>
+                        <button type="button" onclick="restoreSampleData()" class="action-tile neutral btn-press" style="margin:0;padding:11px 14px;"><span style="font-size:12px;font-weight:800;">+ إضافة أمثلة تجريبية للمعاينة</span></button>
+                        <button type="button" onclick="openConfirmModal('clearSample')" class="action-tile neutral btn-press" style="margin:0;padding:11px 14px;color:var(--warning);border-color:rgba(217,119,6,0.3);"><span style="font-size:12px;font-weight:800;">مسح البيانات التجريبية فقط</span></button>
+                        <button type="button" onclick="openConfirmModal('clearAll')" class="action-tile neutral btn-press" style="margin:0;padding:11px 14px;color:var(--danger);border-color:rgba(225,29,72,0.3);"><span style="font-size:12px;font-weight:800;">مسح جميع البيانات والبدء من الصفر</span></button>
                     </div>
                 </div>
             </section>
 
             <section id="tab-settings" class="hidden">
                 <div class="card">
-                    <h2 style="font-size:15px;font-weight:900;margin-bottom:4px;">Ø¨Ø¯Ø§ÙŠØ© Ø§Ù„Ø´Ù‡Ø± Ø§Ù„Ù…Ø§Ù„ÙŠ (ØªØ§Ø±ÙŠØ® Ø§Ù„Ù‚Ø¨Ø¶)</h2>
-                    <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">Ø­Ø¯Ù‘Ø¯ ØªØ§Ø±ÙŠØ® Ø¨Ø¯Ø§ÙŠØ© Ø§Ù„ØªÙ‚Ø±ÙŠØ± Ø§Ù„Ø´Ù‡Ø±ÙŠ Ø­Ø³Ø¨ Ù…ÙˆØ¹Ø¯ Ù‚Ø¨Ø¶ Ø§Ù„Ù…Ø±ØªØ¨ Ù‡Ø°Ø§ Ø§Ù„Ø´Ù‡Ø±. Ø¥Ù† ØªÙØ±Ùƒ ÙØ§Ø±ØºØ§Ù‹ Ø³ÙŠØ¨Ø¯Ø£ Ø§Ù„ØªÙ‚Ø±ÙŠØ± Ù…Ù† Ø£ÙˆÙ„ Ø§Ù„Ø´Ù‡Ø± Ø§Ù„Ù…ÙŠÙ„Ø§Ø¯ÙŠ.</p>
+                    <h2 style="font-size:15px;font-weight:900;margin-bottom:4px;">بداية الشهر المالي (تاريخ القبض)</h2>
+                    <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">حدّد تاريخ بداية التقرير الشهري حسب موعد قبض المرتب هذا الشهر. إن تُرك فارغاً سيبدأ التقرير من أول الشهر الميلادي.</p>
                     <div class="form-group">
-                        <label for="monthStartDateInput" class="form-label">ØªØ§Ø±ÙŠØ® Ø¨Ø¯Ø§ÙŠØ© Ø§Ù„Ø´Ù‡Ø± Ø§Ù„Ø­Ø§Ù„ÙŠ</label>
+                        <label for="monthStartDateInput" class="form-label">تاريخ بداية الشهر الحالي</label>
                         <input type="date" id="monthStartDateInput" class="form-control">
                     </div>
                     <div class="btn-row">
-                        <button type="button" onclick="saveMonthStartDate()" class="btn-primary-sm btn-press">Ø­ÙØ¸ Ø§Ù„ØªØ§Ø±ÙŠØ®</button>
-                        <button type="button" onclick="resetMonthStartDate()" class="btn-secondary btn-press">Ø£ÙˆÙ„ Ø§Ù„Ø´Ù‡Ø± Ø§Ù„Ù…ÙŠÙ„Ø§Ø¯ÙŠ</button>
+                        <button type="button" onclick="saveMonthStartDate()" class="btn-primary-sm btn-press">حفظ التاريخ</button>
+                        <button type="button" onclick="resetMonthStartDate()" class="btn-secondary btn-press">أول الشهر الميلادي</button>
                     </div>
                     <div id="monthStartStatus" style="margin-top:10px;font-size:11px;font-weight:700;color:var(--primary);"></div>
                 </div>
 
                 <div class="card">
                     <div class="section-head">
-                        <h2 style="font-size:15px;font-weight:900;">Ø¥Ø¯Ø§Ø±Ø© Ø§Ù„Ù‚Ø·Ø§Ø¹Ø§Øª</h2>
-                        <button type="button" onclick="openConfirmModal('resetCategories')" style="background:transparent;border:none;color:var(--text-muted);font-size:11px;font-weight:800;cursor:pointer;">Ø§Ø³ØªØ¹Ø§Ø¯Ø© Ø§Ù„Ø§ÙØªØ±Ø§Ø¶ÙŠ</button>
+                        <h2 style="font-size:15px;font-weight:900;">إدارة القطاعات</h2>
+                        <button type="button" onclick="openConfirmModal('resetCategories')" style="background:transparent;border:none;color:var(--text-muted);font-size:11px;font-weight:800;cursor:pointer;">استعادة الافتراضي</button>
                     </div>
                     <div class="form-group">
-                        <label for="newCatNameInput" class="form-label">Ø§Ø³Ù… Ø§Ù„Ù‚Ø·Ø§Ø¹ Ø§Ù„Ø¬Ø¯ÙŠØ¯</label>
-                        <input type="text" id="newCatNameInput" class="form-control" placeholder="Ù…Ø«Ù„Ø§Ù‹: Ø¥Ø¯Ø®Ø§Ø±ØŒ ØµØ­Ø©ØŒ Ù…Ø¯Ø§Ø±Ø³ØŒ Ø´ØºÙ„..." oninput="previewAutoKeywords()">
+                        <label for="newCatNameInput" class="form-label">اسم القطاع الجديد</label>
+                        <input type="text" id="newCatNameInput" class="form-control" placeholder="مثلاً: إدخار، صحة، مدارس، شغل..." oninput="previewAutoKeywords()">
                         <div id="autoKeywordHint" class="auto-kw-hint hidden"></div>
                     </div>
                     <div class="form-group">
-                        <label for="newCatKeywordsInput" class="form-label">ÙƒÙ„Ù…Ø§Øª Ø¥Ø¶Ø§ÙÙŠØ© Ù„Ù„ØªØ¹Ø±Ù Ø§Ù„ØµÙˆØªÙŠ (Ø§Ø®ØªÙŠØ§Ø±ÙŠØŒ Ù…ÙØµÙˆÙ„Ø© Ø¨ÙØ§ØµÙ„Ø©)</label>
-                        <input type="text" id="newCatKeywordsInput" class="form-control" placeholder="Ù…Ø«Ù„Ø§Ù‹: Ø¬Ù…Ø¹ÙŠØ©ØŒ Ø¯Ù‡Ø¨ØŒ ØªØ­ÙˆÙŠØ´">
+                        <label for="newCatKeywordsInput" class="form-label">كلمات إضافية للتعرف الصوتي (اختياري، مفصولة بفاصلة)</label>
+                        <input type="text" id="newCatKeywordsInput" class="form-control" placeholder="مثلاً: جمعية، دهب، تحويش">
                     </div>
                     <div class="form-group">
-                        <span class="form-label">Ø§Ù„Ù„ÙˆÙ†</span>
+                        <span class="form-label">اللون</span>
                         <div id="catColorPicker" class="swatch-row"></div>
                     </div>
                     <div class="form-group">
-                        <span class="form-label">Ø§Ù„Ø£ÙŠÙ‚ÙˆÙ†Ø©</span>
+                        <span class="form-label">الأيقونة</span>
                         <div id="catIconPicker" class="swatch-row"></div>
                     </div>
-                    <button type="button" onclick="addCategory()" class="submit-btn btn-press" style="margin:8px 0 0 0;padding:11px;font-size:13px;">+ Ø¥Ø¶Ø§ÙØ© Ø§Ù„Ù‚Ø·Ø§Ø¹</button>
+                    <button type="button" onclick="addCategory()" class="submit-btn btn-press" style="margin:8px 0 0 0;padding:11px;font-size:13px;">+ إضافة القطاع</button>
                     <div id="settingsCategoriesList" class="settings-list"></div>
                 </div>
 
                 <div class="card">
                     <div class="section-head">
-                        <h2 style="font-size:15px;font-weight:900;">Ø§Ù„Ù…ØµØ§Ø±ÙŠÙ Ø§Ù„Ø«Ø§Ø¨ØªØ© Ø§Ù„Ø´Ù‡Ø±ÙŠØ©</h2>
-                        <button type="button" onclick="resetFixedExpensesCycle()" style="background:transparent;border:none;color:var(--primary);font-size:11px;font-weight:800;cursor:pointer;">Ø¥Ø¹Ø§Ø¯Ø© Ø¥Ø¸Ù‡Ø§Ø± Ø§Ù„ÙƒÙ„</button>
+                        <h2 style="font-size:15px;font-weight:900;">المصاريف الثابتة الشهرية</h2>
+                        <button type="button" onclick="resetFixedExpensesCycle()" style="background:transparent;border:none;color:var(--primary);font-size:11px;font-weight:800;cursor:pointer;">إعادة إظهار الكل</button>
                     </div>
-                    <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">ØªØ¸Ù‡Ø± Ù‡Ø°Ù‡ Ø§Ù„Ù‚Ø§Ø¦Ù…Ø© ÙÙŠ ØªØ¨ÙˆÙŠØ¨ Â«ØªØ³Ø¬ÙŠÙ„ Ù…ØµØ±ÙˆÙÂ» Ù„ØªØ®ØªØ§Ø± Ù…Ù†Ù‡Ø§ ÙˆØªÙØ¹Ø¯Ù‘Ù„ Ø§Ù„Ù…Ø¨Ù„Øº Ù‚Ø¨Ù„ Ø§Ù„Ø­ÙØ¸. Ø£ÙŠ Ø¨Ù†Ø¯ ÙŠÙØ¶Ø§Ù ÙŠØ®ØªÙÙŠ Ù„Ø¨Ø§Ù‚ÙŠ Ø§Ù„Ø´Ù‡Ø±ØŒ ÙˆØªÙØ¹Ø§Ø¯ Ø§Ù„Ù‚Ø§Ø¦Ù…Ø© ÙƒØ§Ù…Ù„Ø© ØªÙ„Ù‚Ø§Ø¦ÙŠØ§Ù‹ ÙŠÙˆÙ… 1 Ù…Ù† Ø§Ù„Ø´Ù‡Ø± Ø§Ù„Ù…ÙŠÙ„Ø§Ø¯ÙŠ Ø§Ù„Ø¬Ø¯ÙŠØ¯.</p>
+                    <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">تظهر هذه القائمة في تبويب «تسجيل مصروف» لتختار منها وتُعدّل المبلغ قبل الحفظ. أي بند يُضاف يختفي لباقي الشهر، وتُعاد القائمة كاملة تلقائياً يوم 1 من الشهر الميلادي الجديد.</p>
                     <div class="form-group">
-                        <label for="newFixedTitleInput" class="form-label">Ø§Ø³Ù… Ø§Ù„Ù…ØµØ±ÙˆÙ Ø§Ù„Ø«Ø§Ø¨Øª</label>
-                        <input type="text" id="newFixedTitleInput" class="form-control" placeholder="Ù…Ø«Ù„Ø§Ù‹: Ø¥ÙŠØ¬Ø§Ø± Ø§Ù„Ø´Ù‚Ø©ØŒ ÙØ§ØªÙˆØ±Ø© Ø§Ù„Ø¥Ù†ØªØ±Ù†ØªØŒ Ù‚Ø³Ø·...">
+                        <label for="newFixedTitleInput" class="form-label">اسم المصروف الثابت</label>
+                        <input type="text" id="newFixedTitleInput" class="form-control" placeholder="مثلاً: إيجار الشقة، فاتورة الإنترنت، قسط...">
                     </div>
                     <div class="btn-row" style="margin-bottom:12px;">
                         <div>
-                            <label for="newFixedAmountInput" class="form-label">Ø§Ù„Ù…Ø¨Ù„Øº Ø§Ù„Ø§ÙØªØ±Ø§Ø¶ÙŠ (Ø¬.Ù…)</label>
+                            <label for="newFixedAmountInput" class="form-label">المبلغ الافتراضي (ج.م)</label>
                             <input type="number" id="newFixedAmountInput" inputmode="decimal" class="form-control" placeholder="0">
                         </div>
                         <div>
-                            <label for="newFixedCategorySelect" class="form-label">Ø§Ù„Ù‚Ø·Ø§Ø¹</label>
+                            <label for="newFixedCategorySelect" class="form-label">القطاع</label>
                             <select id="newFixedCategorySelect" class="form-control"></select>
                         </div>
                     </div>
-                    <button type="button" onclick="addFixedExpense()" class="submit-btn btn-press" style="margin:0;padding:11px;font-size:13px;background:var(--primary);box-shadow:0 4px 12px rgba(30,58,138,0.2);">+ Ø¥Ø¶Ø§ÙØ© Ù„Ù„Ù‚Ø§Ø¦Ù…Ø© Ø§Ù„Ø«Ø§Ø¨ØªØ©</button>
+                    <button type="button" onclick="addFixedExpense()" class="submit-btn btn-press" style="margin:0;padding:11px;font-size:13px;background:var(--primary);box-shadow:0 4px 12px rgba(30,58,138,0.2);">+ إضافة للقائمة الثابتة</button>
                     <div id="settingsFixedList" class="settings-list"></div>
                 </div>
             </section>
@@ -488,35 +488,35 @@
         <nav class="bottom-nav">
             <button type="button" onclick="switchTab('entry')" id="nav-entry" class="nav-item active btn-press">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
-                <span>ØªØ³Ø¬ÙŠÙ„ Ù…ØµØ±ÙˆÙ</span>
+                <span>تسجيل مصروف</span>
             </button>
             <button type="button" onclick="switchTab('analytics')" id="nav-analytics" class="nav-item btn-press">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
-                <span>Ø§Ù„ØªØ­Ù„ÙŠÙ„Ø§Øª</span>
+                <span>التحليلات</span>
             </button>
             <button type="button" onclick="switchTab('data')" id="nav-data" class="nav-item btn-press">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
-                <span>Ø§Ù„Ø¨ÙŠØ§Ù†Ø§Øª</span>
+                <span>البيانات</span>
             </button>
             <button type="button" onclick="switchTab('settings')" id="nav-settings" class="nav-item btn-press">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
-                <span>ØªØ®ØµÙŠØµ</span>
+                <span>تخصيص</span>
             </button>
         </nav>
     </div>
 
     <div id="confirmModal" class="modal-backdrop hidden">
         <div class="modal-box">
-            <h3 id="modalTitle" style="font-size:16px;font-weight:900;margin-bottom:8px;color:var(--danger);">ØªØ£ÙƒÙŠØ¯ Ø§Ù„Ù…Ø³Ø­</h3>
-            <p id="modalMessage" style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">Ù‡Ù„ Ø£Ù†Øª Ù…ØªØ£ÙƒØ¯ØŸ</p>
+            <h3 id="modalTitle" style="font-size:16px;font-weight:900;margin-bottom:8px;color:var(--danger);">تأكيد المسح</h3>
+            <p id="modalMessage" style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">هل أنت متأكد؟</p>
             <div style="display:flex;gap:10px;">
-                <button type="button" id="modalConfirmBtn" class="btn-press" style="flex:1;padding:10px;border-radius:10px;background:var(--danger);color:#fff;font-size:13px;font-weight:800;">Ù†Ø¹Ù…ØŒ Ù…ØªØ£ÙƒØ¯</button>
-                <button type="button" onclick="closeConfirmModal()" class="btn-press" style="flex:1;padding:10px;border-radius:10px;background:var(--bg-subtle);color:var(--text-main);font-size:13px;font-weight:800;">Ø¥Ù„ØºØ§Ø¡</button>
+                <button type="button" id="modalConfirmBtn" class="btn-press" style="flex:1;padding:10px;border-radius:10px;background:var(--danger);color:#fff;font-size:13px;font-weight:800;">نعم، متأكد</button>
+                <button type="button" onclick="closeConfirmModal()" class="btn-press" style="flex:1;padding:10px;border-radius:10px;background:var(--bg-subtle);color:var(--text-main);font-size:13px;font-weight:800;">إلغاء</button>
             </div>
         </div>
     </div>
 
-    <div id="toast" class="toast hidden"><span id="toastText">ØªÙ… Ø§Ù„Ø­ÙØ¸ Ø¨Ù†Ø¬Ø§Ø­</span></div>
+    <div id="toast" class="toast hidden"><span id="toastText">تم الحفظ بنجاح</span></div>
 
     <script>
         const COLOR_PRESETS = [
@@ -543,23 +543,23 @@
         };
 
         const SMART_KEYWORD_PRESETS = [
-            { triggers: ['Ø§Ø¯Ø®Ø§Ø±','ØªÙˆÙÙŠØ±','ØªØ­ÙˆÙŠØ´','Ø§Ø³ØªØ«Ù…Ø§Ø±','Ø¬Ù…Ø¹ÙŠÙ‡','saving','savings','invest'], icon: 'wallet', keywords: ['Ø§Ø¯Ø®Ø§Ø±','ØªÙˆÙÙŠØ±','ØªØ­ÙˆÙŠØ´','Ø­ÙˆØ´Øª','Ø­Ø·ÙŠØª Ø¹Ù„Ù‰ Ø¬Ù†Ø¨','ÙÙ„ÙˆØ³ Ø¹Ù„Ù‰ Ø¬Ù†Ø¨','Ø¬Ù…Ø¹ÙŠÙ‡','Ø§Ø³ØªØ«Ù…Ø§Ø±','Ø¯Ù‡Ø¨','Ø°Ù‡Ø¨','Ø³Ø¨ÙŠÙƒÙ‡','Ø´Ù‡Ø§Ø¯Ù‡','Ø´Ù‡Ø§Ø¯Ø§Øª','ÙˆØ¯ÙŠØ¹Ù‡','Ø¨Ù†Ùƒ','ØµÙ†Ø¯ÙˆÙ‚','Ø­Ø³Ø§Ø¨ ØªÙˆÙÙŠØ±','saving','savings','invest','gold','deposit'] },
-            { triggers: ['ØµØ­Ù‡','Ø·Ø¨','Ø¹Ù„Ø§Ø¬','Ø¯ÙƒØªÙˆØ±','Ù…Ø³ØªØ´ÙÙŠ','Ø¹ÙŠØ§Ø¯Ù‡','ØµÙŠØ¯Ù„ÙŠÙ‡','health','medical'], icon: 'heart', keywords: ['ØµØ­Ù‡','Ø·Ø¨ÙŠ','Ø¯ÙƒØªÙˆØ±','Ø¹ÙŠØ§Ø¯Ù‡','Ù…Ø³ØªØ´ÙÙŠ','ÙƒØ´Ù','Ø¯ÙˆØ§Ø¡','Ø¯ÙˆØ§','ØµÙŠØ¯Ù„ÙŠÙ‡','Ø¹Ù„Ø§Ø¬','ØªØ­Ø§Ù„ÙŠÙ„','ØªØ­Ù„ÙŠÙ„','Ø§Ø´Ø¹Ù‡','Ø§Ø³Ù†Ø§Ù†','Ø³Ù†Ø§Ù†','Ø¹Ù…Ù„ÙŠÙ‡','Ø±ÙˆØ´ØªÙ‡','ØªØ§Ù…ÙŠÙ† Ø·Ø¨ÙŠ','Ù†Ø¸Ø§Ø±Ù‡','Ù†Ø¸Ø±','Ø¹Ù„Ø§Ø¬ Ø·Ø¨ÙŠØ¹ÙŠ','Ø§Ø´Ø§Ø¹Ø§Øª','health','doctor','clinic','hospital','pharmacy','medicine','dental','lab'] },
-            { triggers: ['Ù…Ø¯Ø§Ø±Ø³','Ù…Ø¯Ø±Ø³Ù‡','ØªØ¹Ù„ÙŠÙ…','Ø¯Ø±Ø§Ø³Ù‡','Ø¬Ø§Ù…Ø¹Ù‡','ÙƒÙ„ÙŠÙ‡','Ø¯Ø±ÙˆØ³','ÙƒÙˆØ±Ø³Ø§Øª','school','education'], icon: 'book', keywords: ['Ù…Ø¯Ø§Ø±Ø³','Ù…Ø¯Ø±Ø³Ù‡','ØªØ¹Ù„ÙŠÙ…','Ø¯Ø±Ø§Ø³Ù‡','Ø¬Ø§Ù…Ø¹Ù‡','ÙƒÙ„ÙŠÙ‡','ÙƒÙˆØ±Ø³','ÙƒÙˆØ±Ø³Ø§Øª','Ø¯ÙˆØ±Ø§Øª','Ø¯ÙˆØ±Ù‡','Ø¯Ø±Ø³','Ø¯Ø±ÙˆØ³','Ø®ØµÙˆØµÙŠ','Ø³Ù†ØªØ±','Ø¨Ø§Øµ','Ø¨Ø§Øµ Ù…Ø¯Ø±Ø³Ù‡','Ù…ØµØ§Ø±ÙŠÙ Ù…Ø¯Ø±Ø³Ù‡','Ù…ØµØ±ÙˆÙØ§Øª Ø¯Ø±Ø§Ø³ÙŠÙ‡','ÙƒØªØ¨','ÙƒØªØ§Ø¨','Ø´Ù†Ø·Ù‡ Ù…Ø¯Ø±Ø³Ù‡','Ø§Ø¯ÙˆØ§Øª Ù…Ø¯Ø±Ø³ÙŠÙ‡','Ù‚Ø±Ø·Ø§Ø³ÙŠÙ‡','Ù…ÙƒØªØ¨Ù‡','Ø­Ø¶Ø§Ù†Ù‡','Ø§Ù…ØªØ­Ø§Ù†','Ù…Ù„Ø²Ù…Ù‡','ÙŠÙˆÙ†ÙŠÙÙˆØ±Ù…','school','education','college','course','tuition','books','stationery','nursery'] },
-            { triggers: ['Ø´ØºÙ„','Ø¹Ù…Ù„','ÙˆØ¸ÙŠÙÙ‡','Ø¨ÙŠØ²Ù†Ø³','Ù…ÙƒØªØ¨','Ø´Ø±ÙƒÙ‡','Ù…Ø´Ø±ÙˆØ¹','work','business','office'], icon: 'briefcase', keywords: ['Ø´ØºÙ„','Ø¹Ù…Ù„','Ù…ÙƒØªØ¨','Ø´Ø±ÙƒÙ‡','Ø¨ÙŠØ²Ù†Ø³','Ù…Ø´Ø±ÙˆØ¹','Ø¹Ù…Ù„Ø§Ø¡','Ø¹Ù…ÙŠÙ„','Ø§Ø¬ØªÙ…Ø§Ø¹','Ù…ÙŠØªÙ†Ø¬','Ø¨Ø±Ø§Ù…Ø¬','Ø§Ø¯ÙˆØ§Øª Ø´ØºÙ„','Ù„Ø§Ø¨ØªÙˆØ¨','Ø¯ÙˆÙ…ÙŠÙ†','Ø§Ø³ØªØ¶Ø§ÙÙ‡','Ø³ÙŠØ±ÙØ±','Ø§Ø´ØªØ±Ø§Ùƒ Ø´ØºÙ„','Ø§Ø¹Ù„Ø§Ù†','Ø§Ø¹Ù„Ø§Ù†Ø§Øª','ØªØ³ÙˆÙŠÙ‚','Ø·Ø¨Ø§Ø¹Ù‡','Ø¨Ø¶Ø§Ø¹Ù‡','ØªÙˆØ±ÙŠØ¯','Ø´Ø­Ù†','Ù…Ø¹Ø¯Ø§Øª','work','business','office','client','project','software','ads','hosting','marketing'] },
-            { triggers: ['ØªØ³ÙˆÙ‚','Ø´ÙˆØ¨ÙŠÙ†Ø¬','Ù…Ù„Ø§Ø¨Ø³','Ù‡Ø¯ÙˆÙ…','Ù…Ø´ØªØ±ÙŠØ§Øª','shopping','clothes'], icon: 'bag', keywords: ['ØªØ³ÙˆÙ‚','Ø´ÙˆØ¨ÙŠÙ†Ø¬','Ù…Ø´ØªØ±ÙŠØ§Øª','Ù…ÙˆÙ„','Ø§Ù…Ø§Ø²ÙˆÙ†','Ù†ÙˆÙ†','Ù…Ù„Ø§Ø¨Ø³','Ù‡Ø¯ÙˆÙ…','Ù„Ø¨Ø³','Ø¬Ø²Ù…Ù‡','Ø´ÙˆØ²','Ø´Ù†Ø·Ù‡','Ø§ÙƒØ³Ø³ÙˆØ§Ø±','Ø¹Ø·Ø±','Ø¨Ø±ÙØ§Ù†','Ù…ÙƒÙŠØ§Ø¬','Ù…ÙŠÙƒØ¨','Ù…Ø³ØªØ­Ø¶Ø±Ø§Øª','ØªÙŠØ´ÙŠØ±Øª','Ø¨Ù†Ø·Ù„ÙˆÙ†','ÙØ³ØªØ§Ù†','shopping','mall','amazon','noon','clothes','shoes','bag','perfume'] },
-            { triggers: ['Ø³ÙØ±','Ø±Ø­Ù„Ù‡','Ø·ÙŠØ±Ø§Ù†','Ø§Ø¬Ø§Ø²Ù‡','Ù…ØµÙŠÙ','travel','flight','trip'], icon: 'car', keywords: ['Ø³ÙØ±','Ø±Ø­Ù„Ù‡','Ø·ÙŠØ±Ø§Ù†','ØªØ°ÙƒØ±Ù‡','ÙÙ†Ø¯Ù‚','Ø¨ÙˆÙƒÙŠÙ†Ø¬','ÙÙŠØ²Ø§','Ø¬ÙˆØ§Ø²','Ù…ØµÙŠÙ','Ø³Ø§Ø­Ù„','Ø´Ø±Ù…','Ø§Ù„ØºØ±Ø¯Ù‚Ù‡','Ø¯Ù‡Ø¨','Ø§Ø³ÙˆØ§Ù†','Ø§Ù„Ø§Ù‚ØµØ±','Ø§Ø³ÙƒÙ†Ø¯Ø±ÙŠÙ‡','Ù‚Ø·Ø§Ø±','Ø³ÙˆØ¨Ø± Ø¬ÙŠØª','travel','flight','hotel','trip','vacation','ticket'] },
-            { triggers: ['Ù‡Ø¯Ø§ÙŠØ§','Ù‡Ø¯ÙŠÙ‡','ØªØ¨Ø±Ø¹','ØµØ¯Ù‚Ù‡','Ø²ÙƒØ§Ù‡','Ù…Ù†Ø§Ø³Ø¨Ø§Øª','gift','charity'], icon: 'gift', keywords: ['Ù‡Ø¯Ø§ÙŠØ§','Ù‡Ø¯ÙŠÙ‡','Ù…Ù†Ø§Ø³Ø¨Ù‡','Ù…Ù†Ø§Ø³Ø¨Ø§Øª','Ø¹ÙŠØ¯ Ù…ÙŠÙ„Ø§Ø¯','ÙØ±Ø­','Ø®Ø·ÙˆØ¨Ù‡','ØªØ¨Ø±Ø¹','ØªØ¨Ø±Ø¹Ø§Øª','ØµØ¯Ù‚Ù‡','Ø²ÙƒØ§Ù‡','Ù…Ø³Ø§Ø¹Ø¯Ù‡','Ø¹Ø²ÙˆÙ…Ù‡','gift','gifts','charity','donation','birthday','wedding'] },
-            { triggers: ['Ù…ÙˆØ§ØµÙ„Ø§Øª','ØªÙ†Ù‚Ù„','ØªØ§ÙƒØ³ÙŠ','Ø§ÙˆØ¨Ø±','Ù…ØªØ±Ùˆ','transport','uber'], icon: 'car', keywords: ['Ù…ÙˆØ§ØµÙ„Ø§Øª','Ù…ØªØ±Ùˆ','Ù…ÙŠÙƒØ±ÙˆØ¨Ø§Øµ','ØªØ§ÙƒØ³ÙŠ','Ø§ÙˆØ¨Ø±','ÙƒØ±ÙŠÙ…','Ø§Ù† Ø¯Ø±Ø§ÙŠÙ','Ø¯ÙŠØ¯ÙŠ','Ù‚Ø·Ø±','Ø§ØªÙˆØ¨ÙŠØ³','Ø¨Ø§Øµ','ÙƒØ§Ø±ØªÙ‡','Ø±ÙƒÙ†Ù‡','Ø¬Ø±Ø§Ø¬','transport','metro','uber','taxi','bus','train'] },
-            { triggers: ['Ø§ÙƒÙ„','Ø´Ø±Ø¨','Ù…Ø·Ø¹Ù…','Ø·Ø¹Ø§Ù…','Ø³ÙˆØ¨Ø±Ù…Ø§Ø±ÙƒØª','food','groceries'], icon: 'food', keywords: ['Ø§ÙƒÙ„','Ø´Ø±Ø¨','Ù…Ø·Ø¹Ù…','ØºØ¯Ø§','ØºØ¯Ø§Ø¡','ÙØ·Ø§Ø±','Ø§ÙØ·Ø§Ø±','Ø¹Ø´Ø§','Ø¹Ø´Ø§Ø¡','Ù‚Ù‡ÙˆÙ‡','Ø´Ø§ÙŠ','Ù†Ø³ÙƒØ§ÙÙŠÙ‡','ÙƒØ§ÙÙŠÙ‡','Ø³ÙˆØ¨Ø±Ù…Ø§Ø±ÙƒØª','Ù…Ø§Ø±ÙƒØª','ÙƒØ§Ø±ÙÙˆØ±','Ø®Ø¶Ø§Ø±','ÙØ§ÙƒÙ‡Ù‡','Ù„Ø­Ù…Ù‡','ÙØ±Ø§Ø®','Ø³Ù…Ùƒ','Ø·Ù„Ø¨Ø§Øª','Ø¯Ù„ÙŠÙØ±ÙŠ','Ø¹ÙŠØ´','Ø¨Ù‚Ø§Ù„Ù‡','Ø¬Ø¨Ù†Ù‡','Ù„Ø¨Ù†','Ø¹ØµÙŠØ±','Ù…ÙŠÙ‡','Ø³Ø§Ù†Ø¯ÙˆØªØ´','Ø¨ÙŠØªØ²Ø§','Ø¨Ø±Ø¬Ø±','Ø´Ø§ÙˆØ±Ù…Ø§','ÙƒØ¨Ø¯Ù‡','ÙƒØ´Ø±ÙŠ','ÙÙˆÙ„','Ø·Ø¹Ù…ÙŠÙ‡','food','lunch','dinner','coffee','restaurant','groceries'] },
-            { triggers: ['Ø±ÙŠØ§Ø¶Ù‡','ØªÙ†Ø³','Ø¬ÙŠÙ…','Ù†Ø§Ø¯ÙŠ','ØªÙ…Ø±ÙŠÙ†','sport','gym'], icon: 'sport', keywords: ['ØªÙ†Ø³','Ø¨Ø§Ø¯Ù„','Ø±ÙŠØ§Ø¶Ù‡','Ù…Ù„Ø¹Ø¨','ØªÙ…Ø±ÙŠÙ†','ØªØ¯Ø±ÙŠØ¨','Ù†Ø§Ø¯ÙŠ','ÙˆØ§Ø¯ÙŠ Ø¯Ø¬Ù„Ù‡','ÙƒÙˆØ±Ù‡','Ø¬ÙŠÙ…','Ù…Ø¯Ø±Ø¨','ÙƒÙˆØªØ´','Ù…Ø¶Ø±Ø¨','ÙƒÙˆØ± ØªÙ†Ø³','Ø§ÙˆØªØ§Ø±','Ø³Ø¨Ø§Ø­Ù‡','Ø¨Ø·ÙˆÙ„Ù‡','Ù…Ø§ØªØ´','tennis','padel','gym','sport','coach'] },
-            { triggers: ['ÙÙˆØ§ØªÙŠØ±','ÙØ§ØªÙˆØ±Ù‡','Ø§Ù„ØªØ²Ø§Ù…Ø§Øª','Ø§Ù‚Ø³Ø§Ø·','Ù‚Ø³Ø·','bills','installment'], icon: 'bill', keywords: ['ÙØ§ØªÙˆØ±Ù‡','ÙÙˆØ§ØªÙŠØ±','ÙƒÙ‡Ø±Ø¨Ø§Ø¡','ÙƒÙ‡Ø±Ø¨Ø§','Ù…ÙŠØ§Ù‡','ØºØ§Ø²','Ù†Øª','Ø§Ù†ØªØ±Ù†Øª','Ù…ÙˆØ¨Ø§ÙŠÙ„','ÙÙˆØ¯Ø§ÙÙˆÙ†','Ø§ÙˆØ±Ø§Ù†Ø¬','Ø§ØªØµØ§Ù„Ø§Øª','ÙˆÙŠ','Ø´Ø­Ù†','Ø¨Ø§Ù‚Ù‡','Ø±ØµÙŠØ¯','Ø§ÙŠØ¬Ø§Ø±','Ù‚Ø³Ø·','Ø§Ù‚Ø³Ø§Ø·','ØªØ§Ù…ÙŠÙ†','Ø§Ø´ØªØ±Ø§Ùƒ','bill','electricity','internet','rent'] },
-            { triggers: ['Ø¨ÙŠØª','Ø´Ù‚Ù‡','Ø§Ø³Ø±Ù‡','Ø¹ÙŠÙ„Ù‡','Ø§Ø«Ø§Ø«','home','family'], icon: 'home', keywords: ['Ø¨ÙŠØª','Ø´Ù‚Ù‡','Ø§Ø³Ø±Ù‡','Ø§ÙˆÙ„Ø§Ø¯','ÙˆÙ„Ø§Ø¯','Ù…Ù†Ø¸ÙØ§Øª','Ø§Ø«Ø§Ø«','Ø¹ÙØ´','Ø¯ÙŠÙƒÙˆØ±','Ø§Ø¬Ù‡Ø²Ù‡ Ù…Ù†Ø²Ù„ÙŠÙ‡','Ø¹Ù…Ø§Ø±Ù‡','Ø§ØªØ­Ø§Ø¯ Ù…Ù„Ø§Ùƒ','Ù…ØµØ±ÙˆÙ','home','family','kids','furniture','decor'] },
-            { triggers: ['Ø­ÙŠÙˆØ§Ù†Ø§Øª','Ù‚Ø·Ù‡','ÙƒÙ„Ø¨','Ø¨ÙŠØ·Ø±ÙŠ','pets','pet'], icon: 'heart', keywords: ['Ø­ÙŠÙˆØ§Ù†Ø§Øª','Ù‚Ø·Ù‡','Ù‚Ø·','Ù‚Ø·Ø·','ÙƒÙ„Ø¨','ÙƒÙ„Ø§Ø¨','Ø¯Ø±Ø§ÙŠ ÙÙˆØ¯','Ø±Ù…Ù„','Ø¨ÙŠØ·Ø±ÙŠ','Ø¹ÙŠØ§Ø¯Ù‡ Ø¨ÙŠØ·Ø±ÙŠÙ‡','ØªØ·Ø¹ÙŠÙ…','pet','cat','dog','vet'] },
-            { triggers: ['ØªÙƒÙ†ÙˆÙ„ÙˆØ¬ÙŠØ§','Ù…ÙˆØ¨Ø§ÙŠÙ„','ØªÙ„ÙŠÙÙˆÙ†','ÙƒÙ…Ø¨ÙŠÙˆØªØ±','Ø§Ù„ÙƒØªØ±ÙˆÙ†ÙŠØ§Øª','tech','electronics'], icon: 'tag', keywords: ['ØªÙƒÙ†ÙˆÙ„ÙˆØ¬ÙŠØ§','Ù…ÙˆØ¨Ø§ÙŠÙ„','ØªÙ„ÙŠÙÙˆÙ†','Ù„Ø§Ø¨ØªÙˆØ¨','ÙƒÙ…Ø¨ÙŠÙˆØªØ±','Ø³Ù…Ø§Ø¹Ù‡','Ø´Ø§Ø­Ù†','Ø§Ù„ÙƒØªØ±ÙˆÙ†ÙŠØ§Øª','ØµÙŠØ§Ù†Ù‡ Ù…ÙˆØ¨Ø§ÙŠÙ„','Ø§Ø¬Ù‡Ø²Ù‡','Ø¬Ø±Ø§Ø¨','Ø§Ø³ÙƒØ±ÙŠÙ†Ù‡','tech','phone','laptop','charger','electronics'] },
-            { triggers: ['Ø¹Ù†Ø§ÙŠÙ‡','Ø´Ø®ØµÙŠÙ‡','Ø­Ù„Ø§Ù‚Ù‡','ØµØ§Ù„ÙˆÙ†','ÙƒÙˆØ§ÙÙŠØ±','ØªØ¬Ù…ÙŠÙ„','personal','grooming'], icon: 'heart', keywords: ['Ø¹Ù†Ø§ÙŠÙ‡ Ø´Ø®ØµÙŠÙ‡','Ø­Ù„Ø§Ù‚','Ø­Ù„Ø§Ù‚Ù‡','ÙƒÙˆØ§ÙÙŠØ±','ØµØ§Ù„ÙˆÙ†','Ù…Ø³Ø§Ø¬','Ø³Ø¨Ø§','Ø³ÙƒÙŠÙ† ÙƒÙŠØ±','Ø¨Ø´Ø±Ù‡','Ø´Ø¹Ø±','Ø´Ø§Ù…Ø¨Ùˆ','ÙƒØ±ÙŠÙ…','barber','salon','skincare','grooming'] },
-            { triggers: ['ØªØ±ÙÙŠÙ‡','Ø®Ø±ÙˆØ¬Ø§Øª','Ø®Ø±ÙˆØ¬Ù‡','ÙØ³Ø­Ù‡','Ø³ÙŠÙ†Ù…Ø§','entertainment','fun'], icon: 'fun', keywords: ['Ø®Ø±ÙˆØ¬Ù‡','Ø®Ø±ÙˆØ¬','Ø³ÙŠÙ†Ù…Ø§','ÙÙŠÙ„Ù…','ÙØ³Ø­Ù‡','Ø§Ù„Ø¹Ø§Ø¨','Ø¨Ù„Ø§ÙŠØ³ØªÙŠØ´Ù†','ØªÙˆØ±ØªÙ‡','entertainment','cinema','movie'] },
-            { triggers: ['Ø·ÙˆØ§Ø±Ø¦','Ø·Ø§Ø±Ø¦Ù‡','ØªØµÙ„ÙŠØ­','ØµÙŠØ§Ù†Ù‡','emergency','repair'], icon: 'alert', keywords: ['Ø·Ø§Ø±Ø¦Ù‡','Ø·ÙˆØ§Ø±Ø¦','ØªØµÙ„ÙŠØ­','Ø¹Ø·Ù„','ØºØ±Ø§Ù…Ù‡','Ø³Ø¨Ø§Ùƒ','ÙƒÙ‡Ø±Ø¨Ø§Ø¦ÙŠ','Ù†Ø¬Ø§Ø±','ÙÙ†ÙŠ','ØªÙƒÙŠÙŠÙ','ØºØ³Ø§Ù„Ù‡','ØªÙ„Ø§Ø¬Ù‡','Ø­Ø§Ø¯Ø«','emergency','repair','urgent'] }
+            { triggers: ['ادخار','توفير','تحويش','استثمار','جمعيه','saving','savings','invest'], icon: 'wallet', keywords: ['ادخار','توفير','تحويش','حوشت','حطيت على جنب','فلوس على جنب','جمعيه','استثمار','دهب','ذهب','سبيكه','شهاده','شهادات','وديعه','بنك','صندوق','حساب توفير','saving','savings','invest','gold','deposit'] },
+            { triggers: ['صحه','طب','علاج','دكتور','مستشفي','عياده','صيدليه','health','medical'], icon: 'heart', keywords: ['صحه','طبي','دكتور','عياده','مستشفي','كشف','دواء','دوا','صيدليه','علاج','تحاليل','تحليل','اشعه','اسنان','سنان','عمليه','روشته','تامين طبي','نظاره','نظر','علاج طبيعي','اشاعات','health','doctor','clinic','hospital','pharmacy','medicine','dental','lab'] },
+            { triggers: ['مدارس','مدرسه','تعليم','دراسه','جامعه','كليه','دروس','كورسات','school','education'], icon: 'book', keywords: ['مدارس','مدرسه','تعليم','دراسه','جامعه','كليه','كورس','كورسات','دورات','دوره','درس','دروس','خصوصي','سنتر','باص','باص مدرسه','مصاريف مدرسه','مصروفات دراسيه','كتب','كتاب','شنطه مدرسه','ادوات مدرسيه','قرطاسيه','مكتبه','حضانه','امتحان','ملزمه','يونيفورم','school','education','college','course','tuition','books','stationery','nursery'] },
+            { triggers: ['شغل','عمل','وظيفه','بيزنس','مكتب','شركه','مشروع','work','business','office'], icon: 'briefcase', keywords: ['شغل','عمل','مكتب','شركه','بيزنس','مشروع','عملاء','عميل','اجتماع','ميتنج','برامج','ادوات شغل','لابتوب','دومين','استضافه','سيرفر','اشتراك شغل','اعلان','اعلانات','تسويق','طباعه','بضاعه','توريد','شحن','معدات','work','business','office','client','project','software','ads','hosting','marketing'] },
+            { triggers: ['تسوق','شوبينج','ملابس','هدوم','مشتريات','shopping','clothes'], icon: 'bag', keywords: ['تسوق','شوبينج','مشتريات','مول','امازون','نون','ملابس','هدوم','لبس','جزمه','شوز','شنطه','اكسسوار','عطر','برفان','مكياج','ميكب','مستحضرات','تيشيرت','بنطلون','فستان','shopping','mall','amazon','noon','clothes','shoes','bag','perfume'] },
+            { triggers: ['سفر','رحله','طيران','اجازه','مصيف','travel','flight','trip'], icon: 'car', keywords: ['سفر','رحله','طيران','تذكره','فندق','بوكينج','فيزا','جواز','مصيف','ساحل','شرم','الغردقه','دهب','اسوان','الاقصر','اسكندريه','قطار','سوبر جيت','travel','flight','hotel','trip','vacation','ticket'] },
+            { triggers: ['هدايا','هديه','تبرع','صدقه','زكاه','مناسبات','gift','charity'], icon: 'gift', keywords: ['هدايا','هديه','مناسبه','مناسبات','عيد ميلاد','فرح','خطوبه','تبرع','تبرعات','صدقه','زكاه','مساعده','عزومه','gift','gifts','charity','donation','birthday','wedding'] },
+            { triggers: ['مواصلات','تنقل','تاكسي','اوبر','مترو','transport','uber'], icon: 'car', keywords: ['مواصلات','مترو','ميكروباص','تاكسي','اوبر','كريم','ان درايف','ديدي','قطر','اتوبيس','باص','كارته','ركنه','جراج','transport','metro','uber','taxi','bus','train'] },
+            { triggers: ['اكل','شرب','مطعم','طعام','سوبرماركت','food','groceries'], icon: 'food', keywords: ['اكل','شرب','مطعم','غدا','غداء','فطار','افطار','عشا','عشاء','قهوه','شاي','نسكافيه','كافيه','سوبرماركت','ماركت','كارفور','خضار','فاكهه','لحمه','فراخ','سمك','طلبات','دليفري','عيش','بقاله','جبنه','لبن','عصير','ميه','ساندوتش','بيتزا','برجر','شاورما','كبده','كشري','فول','طعميه','food','lunch','dinner','coffee','restaurant','groceries'] },
+            { triggers: ['رياضه','تنس','جيم','نادي','تمرين','sport','gym'], icon: 'sport', keywords: ['تنس','بادل','رياضه','ملعب','تمرين','تدريب','نادي','وادي دجله','كوره','جيم','مدرب','كوتش','مضرب','كور تنس','اوتار','سباحه','بطوله','ماتش','tennis','padel','gym','sport','coach'] },
+            { triggers: ['فواتير','فاتوره','التزامات','اقساط','قسط','bills','installment'], icon: 'bill', keywords: ['فاتوره','فواتير','كهرباء','كهربا','مياه','غاز','نت','انترنت','موبايل','فودافون','اورانج','اتصالات','وي','شحن','باقه','رصيد','ايجار','قسط','اقساط','تامين','اشتراك','bill','electricity','internet','rent'] },
+            { triggers: ['بيت','شقه','اسره','عيله','اثاث','home','family'], icon: 'home', keywords: ['بيت','شقه','اسره','اولاد','ولاد','منظفات','اثاث','عفش','ديكور','اجهزه منزليه','عماره','اتحاد ملاك','مصروف','home','family','kids','furniture','decor'] },
+            { triggers: ['حيوانات','قطه','كلب','بيطري','pets','pet'], icon: 'heart', keywords: ['حيوانات','قطه','قط','قطط','كلب','كلاب','دراي فود','رمل','بيطري','عياده بيطريه','تطعيم','pet','cat','dog','vet'] },
+            { triggers: ['تكنولوجيا','موبايل','تليفون','كمبيوتر','الكترونيات','tech','electronics'], icon: 'tag', keywords: ['تكنولوجيا','موبايل','تليفون','لابتوب','كمبيوتر','سماعه','شاحن','الكترونيات','صيانه موبايل','اجهزه','جراب','اسكرينه','tech','phone','laptop','charger','electronics'] },
+            { triggers: ['عنايه','شخصيه','حلاقه','صالون','كوافير','تجميل','personal','grooming'], icon: 'heart', keywords: ['عنايه شخصيه','حلاق','حلاقه','كوافير','صالون','مساج','سبا','سكين كير','بشره','شعر','شامبو','كريم','barber','salon','skincare','grooming'] },
+            { triggers: ['ترفيه','خروجات','خروجه','فسحه','سينما','entertainment','fun'], icon: 'fun', keywords: ['خروجه','خروج','سينما','فيلم','فسحه','العاب','بلايستيشن','تورته','entertainment','cinema','movie'] },
+            { triggers: ['طوارئ','طارئه','تصليح','صيانه','emergency','repair'], icon: 'alert', keywords: ['طارئه','طوارئ','تصليح','عطل','غرامه','سباك','كهربائي','نجار','فني','تكييف','غساله','تلاجه','حادث','emergency','repair','urgent'] }
         ];
 
         function hexToRgba(hex, alpha = 0.14) {
@@ -575,13 +575,13 @@
         }
 
         const DEFAULT_CATEGORIES = [
-            { id: 'food', name: 'Ø§Ù„Ø£ÙƒÙ„ ÙˆØ§Ù„Ø´Ø±Ø¨', color: '#ea580c', iconKey: 'food', keywords: ['Ø§ÙƒÙ„','Ø´Ø±Ø¨','Ù…Ø·Ø¹Ù…','ØºØ¯Ø§','ØºØ¯Ø§Ø¡','ÙØ·Ø§Ø±','Ø§ÙØ·Ø§Ø±','Ø¹Ø´Ø§','Ø¹Ø´Ø§Ø¡','Ù‚Ù‡ÙˆÙ‡','Ø´Ø§ÙŠ','Ù†Ø³ÙƒØ§ÙÙŠÙ‡','ÙƒØ§ÙÙŠÙ‡','Ø³ÙˆØ¨Ø±Ù…Ø§Ø±ÙƒØª','Ù…Ø§Ø±ÙƒØª','ÙƒØ§Ø±ÙÙˆØ±','Ø®Ø¶Ø§Ø±','ÙØ§ÙƒÙ‡Ù‡','Ù„Ø­Ù…Ù‡','ÙØ±Ø§Ø®','Ø³Ù…Ùƒ','Ø·Ù„Ø¨Ø§Øª','Ø¯Ù„ÙŠÙØ±ÙŠ','Ø¹ÙŠØ´','Ø¨Ù‚Ø§Ù„Ù‡','Ø¬Ø¨Ù†Ù‡','Ù„Ø¨Ù†','Ø¹ØµÙŠØ±','Ù…ÙŠÙ‡','Ø³Ø§Ù†Ø¯ÙˆØªØ´','Ø¨ÙŠØªØ²Ø§','Ø¨Ø±Ø¬Ø±','Ø´Ø§ÙˆØ±Ù…Ø§','ÙƒØ¨Ø¯Ù‡','ÙƒØ´Ø±ÙŠ','ÙÙˆÙ„','Ø·Ø¹Ù…ÙŠÙ‡','food','lunch','dinner','coffee','restaurant','groceries'] },
-            { id: 'tennis', name: 'Ø§Ù„Ø±ÙŠØ§Ø¶Ø©', color: '#059669', iconKey: 'sport', keywords: ['ØªÙ†Ø³','Ø¨Ø§Ø¯Ù„','Ø±ÙŠØ§Ø¶Ù‡','Ù…Ù„Ø¹Ø¨','ØªÙ…Ø±ÙŠÙ†','ØªØ¯Ø±ÙŠØ¨','Ù†Ø§Ø¯ÙŠ','ÙˆØ§Ø¯ÙŠ Ø¯Ø¬Ù„Ù‡','ÙƒÙˆØ±Ù‡','Ø¬ÙŠÙ…','Ù…Ø¯Ø±Ø¨','ÙƒÙˆØªØ´','Ù…Ø¶Ø±Ø¨','ÙƒÙˆØ± ØªÙ†Ø³','Ø§ÙˆØªØ§Ø±','Ø³Ø¨Ø§Ø­Ù‡','Ø¨Ø·ÙˆÙ„Ù‡','Ù…Ø§ØªØ´','tennis','padel','gym','sport','coach'] },
-            { id: 'bills', name: 'ÙÙˆØ§ØªÙŠØ± ÙˆØ§Ù„ØªØ²Ø§Ù…Ø§Øª', color: '#2563eb', iconKey: 'bill', keywords: ['ÙØ§ØªÙˆØ±Ù‡','ÙÙˆØ§ØªÙŠØ±','ÙƒÙ‡Ø±Ø¨Ø§Ø¡','ÙƒÙ‡Ø±Ø¨Ø§','Ù…ÙŠØ§Ù‡','ØºØ§Ø²','Ù†Øª','Ø§Ù†ØªØ±Ù†Øª','Ù…ÙˆØ¨Ø§ÙŠÙ„','ÙÙˆØ¯Ø§ÙÙˆÙ†','Ø§ÙˆØ±Ø§Ù†Ø¬','Ø§ØªØµØ§Ù„Ø§Øª','ÙˆÙŠ','Ø´Ø­Ù†','Ø¨Ø§Ù‚Ù‡','Ø±ØµÙŠØ¯','Ø§ÙŠØ¬Ø§Ø±','Ù‚Ø³Ø·','ØªØ§Ù…ÙŠÙ†','Ø§Ø´ØªØ±Ø§Ùƒ','bill','electricity','internet','rent'] },
-            { id: 'car', name: 'Ø§Ù„Ø¹Ø±Ø¨ÙŠØ© ÙˆØ§Ù„Ø¨Ù†Ø²ÙŠÙ†', color: '#7c3aed', iconKey: 'car', keywords: ['Ø¨Ù†Ø²ÙŠÙ†','Ø¨Ù†Ø²ÙŠÙ†Ù‡','Ø¹Ø±Ø¨ÙŠÙ‡','Ø³ÙŠØ§Ø±Ù‡','ØªÙÙˆÙŠÙ„Ù‡','Ø²ÙŠØª','ÙÙ„ØªØ±','ØµÙŠØ§Ù†Ù‡','ØªÙˆÙƒÙŠÙ„','ØºØ³ÙŠÙ„','Ø±ÙƒÙ†Ù‡','Ø³Ø§ÙŠØ³','Ø¬Ø±Ø§Ø¬','ÙƒØ§Ø±ØªÙ‡','Ø§ÙˆØ¨Ø±','ÙƒØ±ÙŠÙ…','Ù…ÙˆØ§ØµÙ„Ø§Øª','ØªØ§ÙƒØ³ÙŠ','ÙƒØ§ÙˆØªØ´','Ù…ÙŠÙƒØ§Ù†ÙŠÙƒÙŠ','car','fuel','petrol','uber','parking','wash'] },
-            { id: 'family', name: 'Ø§Ù„Ø¨ÙŠØª ÙˆØ§Ù„Ø£Ø³Ø±Ø©', color: '#db2777', iconKey: 'home', keywords: ['Ø¨ÙŠØª','Ø§Ø³Ø±Ù‡','Ø§ÙˆÙ„Ø§Ø¯','ÙˆÙ„Ø§Ø¯','Ù‡Ø¯ÙˆÙ…','Ù„Ø¨Ø³','Ù…Ù„Ø§Ø¨Ø³','Ø¬Ø²Ù…Ù‡','ØµÙŠØ¯Ù„ÙŠÙ‡','Ø¯ÙˆØ§Ø¡','Ø¯ÙˆØ§','Ø¹Ù„Ø§Ø¬','Ø¯ÙƒØªÙˆØ±','ÙƒØ´Ù','Ù…Ø³ØªØ´ÙÙŠ','Ù…Ù†Ø¸ÙØ§Øª','Ø­Ù„Ø§Ù‚Ù‡','Ù…ØµØ±ÙˆÙ','home','family','kids','clothes','pharmacy','doctor'] },
-            { id: 'entertainment', name: 'ØªØ±ÙÙŠÙ‡ ÙˆØ®Ø±ÙˆØ¬Ø§Øª', color: '#d97706', iconKey: 'fun', keywords: ['Ø®Ø±ÙˆØ¬Ù‡','Ø®Ø±ÙˆØ¬','Ø³ÙŠÙ†Ù…Ø§','ÙÙŠÙ„Ù…','ÙØ³Ø­Ù‡','Ù…ØµÙŠÙ','Ø³Ø§Ø­Ù„','Ø³ÙØ±','ÙÙ†Ø¯Ù‚','Ù‡Ø¯ÙŠÙ‡','Ù‡Ø¯Ø§ÙŠØ§','Ø§Ù„Ø¹Ø§Ø¨','Ø¨Ù„Ø§ÙŠØ³ØªÙŠØ´Ù†','Ø±Ø­Ù„Ù‡','ØªÙˆØ±ØªÙ‡','entertainment','cinema','movie','gift','travel'] },
-            { id: 'emergency', name: 'Ù…ØµØ§Ø±ÙŠÙ Ø·Ø§Ø±Ø¦Ø©', color: '#e11d48', iconKey: 'alert', keywords: ['Ø·Ø§Ø±Ø¦Ù‡','Ø·ÙˆØ§Ø±Ø¦','ØªØµÙ„ÙŠØ­','Ø¹Ø·Ù„','ØºØ±Ø§Ù…Ù‡','Ø³Ø¨Ø§Ùƒ','ÙƒÙ‡Ø±Ø¨Ø§Ø¦ÙŠ','Ù†Ø¬Ø§Ø±','ÙÙ†ÙŠ','ØªÙƒÙŠÙŠÙ','ØºØ³Ø§Ù„Ù‡','ØªÙ„Ø§Ø¬Ù‡','Ø­Ø§Ø¯Ø«','emergency','repair','urgent'] }
+            { id: 'food', name: 'الأكل والشرب', color: '#ea580c', iconKey: 'food', keywords: ['اكل','شرب','مطعم','غدا','غداء','فطار','افطار','عشا','عشاء','قهوه','شاي','نسكافيه','كافيه','سوبرماركت','ماركت','كارفور','خضار','فاكهه','لحمه','فراخ','سمك','طلبات','دليفري','عيش','بقاله','جبنه','لبن','عصير','ميه','ساندوتش','بيتزا','برجر','شاورما','كبده','كشري','فول','طعميه','food','lunch','dinner','coffee','restaurant','groceries'] },
+            { id: 'tennis', name: 'الرياضة', color: '#059669', iconKey: 'sport', keywords: ['تنس','بادل','رياضه','ملعب','تمرين','تدريب','نادي','وادي دجله','كوره','جيم','مدرب','كوتش','مضرب','كور تنس','اوتار','سباحه','بطوله','ماتش','tennis','padel','gym','sport','coach'] },
+            { id: 'bills', name: 'فواتير والتزامات', color: '#2563eb', iconKey: 'bill', keywords: ['فاتوره','فواتير','كهرباء','كهربا','مياه','غاز','نت','انترنت','موبايل','فودافون','اورانج','اتصالات','وي','شحن','باقه','رصيد','ايجار','قسط','تامين','اشتراك','bill','electricity','internet','rent'] },
+            { id: 'car', name: 'العربية والبنزين', color: '#7c3aed', iconKey: 'car', keywords: ['بنزين','بنزينه','عربيه','سياره','تفويله','زيت','فلتر','صيانه','توكيل','غسيل','ركنه','سايس','جراج','كارته','اوبر','كريم','مواصلات','تاكسي','كاوتش','ميكانيكي','car','fuel','petrol','uber','parking','wash'] },
+            { id: 'family', name: 'البيت والأسرة', color: '#db2777', iconKey: 'home', keywords: ['بيت','اسره','اولاد','ولاد','هدوم','لبس','ملابس','جزمه','صيدليه','دواء','دوا','علاج','دكتور','كشف','مستشفي','منظفات','حلاقه','مصروف','home','family','kids','clothes','pharmacy','doctor'] },
+            { id: 'entertainment', name: 'ترفيه وخروجات', color: '#d97706', iconKey: 'fun', keywords: ['خروجه','خروج','سينما','فيلم','فسحه','مصيف','ساحل','سفر','فندق','هديه','هدايا','العاب','بلايستيشن','رحله','تورته','entertainment','cinema','movie','gift','travel'] },
+            { id: 'emergency', name: 'مصاريف طارئة', color: '#e11d48', iconKey: 'alert', keywords: ['طارئه','طوارئ','تصليح','عطل','غرامه','سباك','كهربائي','نجار','فني','تكييف','غساله','تلاجه','حادث','emergency','repair','urgent'] }
         ];
 
         function hydrateCategory(raw) {
@@ -589,7 +589,7 @@
             const iconKey = ICON_LIBRARY[raw.iconKey] ? raw.iconKey : 'tag';
             return {
                 id: String(raw.id),
-                name: String(raw.name || '').trim() || 'Ù‚Ø·Ø§Ø¹',
+                name: String(raw.name || '').trim() || 'قطاع',
                 color,
                 bg: raw.bg || hexToRgba(color, 0.14),
                 iconKey,
@@ -604,7 +604,7 @@
 
         const DELETED_CAT_FALLBACK = {
             id: '_deleted',
-            name: 'Ù‚Ø·Ø§Ø¹ Ù…Ø­Ø°ÙˆÙ',
+            name: 'قطاع محذوف',
             color: '#64748b',
             bg: 'rgba(100,116,139,0.14)',
             iconKey: 'tag',
@@ -626,11 +626,11 @@
         function getCurrentCycleKey() { return getTodayISO().slice(0, 7); }
 
         window.generateSampleData = () => [
-            { id: 's1', amount: 850, categoryId: 'tennis', note: 'ØªØ¯Ø±ÙŠØ¨ ØªÙ†Ø³ Ø§Ù„Ø£ÙˆÙ„Ø§Ø¯', date: getTodayISO(), isSample: true },
-            { id: 's2', amount: 1450, categoryId: 'food', note: 'Ø³ÙˆØ¨Ø± Ù…Ø§Ø±ÙƒØª ÙˆØ·Ù„Ø¨Ø§Øª Ø§Ù„Ø£Ø³Ø¨ÙˆØ¹', date: getDaysAgoISO(1), isSample: true },
-            { id: 's3', amount: 420, categoryId: 'car', note: 'ØªÙÙˆÙŠÙ„Ø© Ø¨Ù†Ø²ÙŠÙ† 95', date: getDaysAgoISO(2), isSample: true },
-            { id: 's4', amount: 650, categoryId: 'bills', note: 'ÙØ§ØªÙˆØ±Ø© Ø§Ù„Ø¥Ù†ØªØ±Ù†Øª', date: getDaysAgoISO(4), isSample: true },
-            { id: 's5', amount: 1200, categoryId: 'emergency', note: 'ÙƒØ´Ù Ø¯ÙƒØªÙˆØ± ÙˆØ£Ø¯ÙˆÙŠØ©', date: getDaysAgoISO(6), isSample: true }
+            { id: 's1', amount: 850, categoryId: 'tennis', note: 'تدريب تنس الأولاد', date: getTodayISO(), isSample: true },
+            { id: 's2', amount: 1450, categoryId: 'food', note: 'سوبر ماركت وطلبات الأسبوع', date: getDaysAgoISO(1), isSample: true },
+            { id: 's3', amount: 420, categoryId: 'car', note: 'تفويلة بنزين 95', date: getDaysAgoISO(2), isSample: true },
+            { id: 's4', amount: 650, categoryId: 'bills', note: 'فاتورة الإنترنت', date: getDaysAgoISO(4), isSample: true },
+            { id: 's5', amount: 1200, categoryId: 'emergency', note: 'كشف دكتور وأدوية', date: getDaysAgoISO(6), isSample: true }
         ];
 
         window.showToast = (text) => {
@@ -644,8 +644,8 @@
         window.updateGreetingUI = (name) => {
             const el = document.getElementById('userGreeting');
             const clean = (name || '').trim();
-            if (clean) { el.textContent = `Ø£Ù‡Ù„Ø§Ù‹ ÙŠØ§ ${clean} ðŸ‘‹`; document.getElementById('customNameInput').value = clean; document.title = `Ù…ØµØ§Ø±ÙŠÙÙŠ | ${clean}`; }
-            else { el.textContent = 'Ø£Ù‡Ù„Ø§Ù‹ Ø¨Ùƒ ðŸ‘‹'; }
+            if (clean) { el.textContent = `أهلاً يا ${clean} 👋`; document.getElementById('customNameInput').value = clean; document.title = `مصاريفي | ${clean}`; }
+            else { el.textContent = 'أهلاً بك 👋'; }
         };
 
         window.setSettingsFromCloud = (d = {}) => {
@@ -681,7 +681,7 @@
             const name = document.getElementById('customNameInput').value.trim();
             window.updateGreetingUI(name);
             if (window.syncNameToCloud) window.syncNameToCloud(name);
-            window.showToast(name ? `ØªÙ… ØªØ­Ø¯ÙŠØ« Ø§Ù„Ø§Ø³Ù… Ø¥Ù„Ù‰: ${name}` : 'ØªÙ… Ø¥Ø¹Ø§Ø¯Ø© Ø§Ù„ØªØ±Ø­ÙŠØ¨ Ø§Ù„Ø¹Ø§Ù…');
+            window.showToast(name ? `تم تحديث الاسم إلى: ${name}` : 'تم إعادة الترحيب العام');
         }
 
         function saveData() {
@@ -706,49 +706,49 @@
         }
 
         function normAr(str) {
-            const eastern = ['Ù ', 'Ù¡', 'Ù¢', 'Ù£', 'Ù¤', 'Ù¥', 'Ù¦', 'Ù§', 'Ù¨', 'Ù©'];
-            return str.replace(/[Ù -Ù©]/g, d => eastern.indexOf(d))
+            const eastern = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+            return str.replace(/[٠-٩]/g, d => eastern.indexOf(d))
                 .toLowerCase()
-                .replace(/[Ø£Ø¥Ø¢]/g, 'Ø§')
-                .replace(/Ø©/g, 'Ù‡')
-                .replace(/Ù‰/g, 'ÙŠ')
-                .replace(/Ù€/g, '')
-                .replace(/[Ù‹ÙŒÙÙŽÙÙÙ‘Ù’]/g, '')
+                .replace(/[أإآ]/g, 'ا')
+                .replace(/ة/g, 'ه')
+                .replace(/ى/g, 'ي')
+                .replace(/ـ/g, '')
+                .replace(/[ًٌٍَُِّْ]/g, '')
                 .trim();
         }
 
         function extractAmountFromText(text) {
-            const eastern = ['Ù ', 'Ù¡', 'Ù¢', 'Ù£', 'Ù¤', 'Ù¥', 'Ù¦', 'Ù§', 'Ù¨', 'Ù©'];
-            const clean = text.replace(/[Ù -Ù©]/g, d => eastern.indexOf(d));
+            const eastern = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+            const clean = text.replace(/[٠-٩]/g, d => eastern.indexOf(d));
             const digitMatch = clean.match(/(\d+(?:\.\d+)?)/);
             if (digitMatch) {
                 return parseFloat(digitMatch[1]);
             }
 
             const wordMap = [
-                { pattern: /Ø§Ù„ÙÙŠÙ†/, val: 2000 },
-                { pattern: /Ø§Ù„Ù ÙˆÙ†Øµ/, val: 1500 },
-                { pattern: /Ø§Ù„Ù/, val: 1000 },
-                { pattern: /ØªØ³Ø¹Ù…ÙŠÙ‡|ØªØ³Ø¹Ù…Ø§Ø¦Ù‡/, val: 900 },
-                { pattern: /ØªÙ…Ù†Ù…ÙŠÙ‡|Ø«Ù…Ø§Ù†Ù…Ø§Ø¦Ù‡/, val: 800 },
-                { pattern: /Ø³Ø¨Ø¹Ù…ÙŠÙ‡|Ø³Ø¨Ø¹Ù…Ø§Ø¦Ù‡/, val: 700 },
-                { pattern: /Ø³ØªÙ…ÙŠÙ‡|Ø³ØªÙ…Ø§Ø¦Ù‡/, val: 600 },
-                { pattern: /Ø®Ù…Ø³Ù…ÙŠÙ‡|Ø®Ù…Ø³Ù…Ø§Ø¦Ù‡/, val: 500 },
-                { pattern: /Ø±Ø¨Ø¹Ù…ÙŠÙ‡|Ø±Ø¨Ø¹Ù…Ø§Ø¦Ù‡/, val: 400 },
-                { pattern: /ØªÙ„ØªÙ…ÙŠÙ‡|Ø«Ù„Ø§Ø«Ù…Ø§Ø¦Ù‡/, val: 300 },
-                { pattern: /Ù…ÙŠØªÙŠÙ†|Ù…Ø§Ø¦ØªÙŠÙ†/, val: 200 },
-                { pattern: /Ù…ÙŠÙ‡ ÙˆØ®Ù…Ø³ÙŠÙ†|Ù…Ø§Ø¦Ù‡ ÙˆØ®Ù…Ø³ÙŠÙ†/, val: 150 },
-                { pattern: /Ù…ÙŠÙ‡|Ù…Ø§Ø¦Ù‡/, val: 100 },
-                { pattern: /ØªØ³Ø¹ÙŠÙ†/, val: 90 },
-                { pattern: /ØªÙ…Ø§Ù†ÙŠÙ†|Ø«Ù…Ø§Ù†ÙŠÙ†/, val: 80 },
-                { pattern: /Ø³Ø¨Ø¹ÙŠÙ†/, val: 70 },
-                { pattern: /Ø³ØªÙŠÙ†/, val: 60 },
-                { pattern: /Ø®Ù…Ø³ÙŠÙ†/, val: 50 },
-                { pattern: /Ø§Ø±Ø¨Ø¹ÙŠÙ†/, val: 40 },
-                { pattern: /ØªÙ„Ø§ØªÙŠÙ†|Ø«Ù„Ø§Ø«ÙŠÙ†/, val: 30 },
-                { pattern: /Ø¹Ø´Ø±ÙŠÙ†/, val: 20 },
-                { pattern: /Ø®Ù…Ø³ØªØ§Ø´Ø±|Ø®Ù…Ø³Ù‡ Ø¹Ø´Ø±/, val: 15 },
-                { pattern: /Ø¹Ø´Ø±Ù‡/, val: 10 }
+                { pattern: /الفين/, val: 2000 },
+                { pattern: /الف ونص/, val: 1500 },
+                { pattern: /الف/, val: 1000 },
+                { pattern: /تسعميه|تسعمائه/, val: 900 },
+                { pattern: /تمنميه|ثمانمائه/, val: 800 },
+                { pattern: /سبعميه|سبعمائه/, val: 700 },
+                { pattern: /ستميه|ستمائه/, val: 600 },
+                { pattern: /خمسميه|خمسمائه/, val: 500 },
+                { pattern: /ربعميه|ربعمائه/, val: 400 },
+                { pattern: /تلتميه|ثلاثمائه/, val: 300 },
+                { pattern: /ميتين|مائتين/, val: 200 },
+                { pattern: /ميه وخمسين|مائه وخمسين/, val: 150 },
+                { pattern: /ميه|مائه/, val: 100 },
+                { pattern: /تسعين/, val: 90 },
+                { pattern: /تمانين|ثمانين/, val: 80 },
+                { pattern: /سبعين/, val: 70 },
+                { pattern: /ستين/, val: 60 },
+                { pattern: /خمسين/, val: 50 },
+                { pattern: /اربعين/, val: 40 },
+                { pattern: /تلاتين|ثلاثين/, val: 30 },
+                { pattern: /عشرين/, val: 20 },
+                { pattern: /خمستاشر|خمسه عشر/, val: 15 },
+                { pattern: /عشره/, val: 10 }
             ];
 
             const norm = normAr(clean);
@@ -764,33 +764,33 @@
             const today = new Date();
             today.setHours(12, 0, 0, 0);
             let targetDate = new Date(today);
-            let dateLabel = 'Ø§Ù„Ù†Ù‡Ø§Ø±Ø¯Ø©';
+            let dateLabel = 'النهاردة';
             let matchedPhrase = '';
 
-            const dayBeforeMatch = normText.match(/(Ø§ÙˆÙ„ Ø§Ù…Ø¨Ø§Ø±Ø­|Ø§ÙˆÙ„ Ø§Ù…Ø³|Ù…Ù† ÙŠÙˆÙ…ÙŠÙ†|day before yesterday)/i);
-            const yesterdayMatch = normText.match(/(Ø§Ù…Ø¨Ø§Ø±Ø­|Ø§Ù…Ø³|yesterday)/i);
-            const todayMatch = normText.match(/(Ø§Ù„Ù†Ù‡Ø§Ø±Ø¯Ù‡|Ø§Ù„Ù†Ù‡Ø§Ø±Ø¯Ø©|Ø§Ù„ÙŠÙˆÙ…|today)/i);
+            const dayBeforeMatch = normText.match(/(اول امبارح|اول امس|من يومين|day before yesterday)/i);
+            const yesterdayMatch = normText.match(/(امبارح|امس|yesterday)/i);
+            const todayMatch = normText.match(/(النهارده|النهاردة|اليوم|today)/i);
 
             if (dayBeforeMatch) {
                 targetDate.setDate(today.getDate() - 2);
-                dateLabel = 'Ø£ÙˆÙ„ Ø¥Ù…Ø¨Ø§Ø±Ø­';
+                dateLabel = 'أول إمبارح';
                 matchedPhrase = dayBeforeMatch[0];
             } else if (yesterdayMatch) {
                 targetDate.setDate(today.getDate() - 1);
-                dateLabel = 'Ø¥Ù…Ø¨Ø§Ø±Ø­';
+                dateLabel = 'إمبارح';
                 matchedPhrase = yesterdayMatch[0];
             } else if (todayMatch) {
-                dateLabel = 'Ø§Ù„Ù†Ù‡Ø§Ø±Ø¯Ø©';
+                dateLabel = 'النهاردة';
                 matchedPhrase = todayMatch[0];
             } else {
                 const weekdays = [
-                    { day: 0, label: 'Ø§Ù„Ø£Ø­Ø¯ Ø§Ù„Ù„ÙŠ ÙØ§Øª', regex: /(?:last\s+|on\s+|ÙŠÙˆÙ…\s+)?(sunday|Ø§Ù„Ø§Ø­Ø¯|Ø§Ù„Ø­Ø¯)(?:\s+Ø§Ù„Ù„ÙŠ\s+ÙØ§Øª|\s+Ø§Ù„Ù…Ø§Ø¶ÙŠ)?/i },
-                    { day: 1, label: 'Ø§Ù„Ø¥Ø«Ù†ÙŠÙ† Ø§Ù„Ù„ÙŠ ÙØ§Øª', regex: /(?:last\s+|on\s+|ÙŠÙˆÙ…\s+)?(monday|Ø§Ù„Ø§ØªÙ†ÙŠÙ†|Ø§Ù„Ø§Ø«Ù†ÙŠÙ†)(?:\s+Ø§Ù„Ù„ÙŠ\s+ÙØ§Øª|\s+Ø§Ù„Ù…Ø§Ø¶ÙŠ)?/i },
-                    { day: 2, label: 'Ø§Ù„Ø«Ù„Ø§Ø«Ø§Ø¡ Ø§Ù„Ù„ÙŠ ÙØ§Øª', regex: /(?:last\s+|on\s+|ÙŠÙˆÙ…\s+)?(tuesday|Ø§Ù„ØªÙ„Ø§Øª|Ø§Ù„Ø«Ù„Ø§Ø«Ø§Ø¡)(?:\s+Ø§Ù„Ù„ÙŠ\s+ÙØ§Øª|\s+Ø§Ù„Ù…Ø§Ø¶ÙŠ)?/i },
-                    { day: 3, label: 'Ø§Ù„Ø£Ø±Ø¨Ø¹Ø§Ø¡ Ø§Ù„Ù„ÙŠ ÙØ§Øª', regex: /(?:last\s+|on\s+|ÙŠÙˆÙ…\s+)?(wednesday|Ø§Ù„Ø§Ø±Ø¨Ø¹|Ø§Ù„Ø§Ø±Ø¨Ø¹Ø§Ø¡)(?:\s+Ø§Ù„Ù„ÙŠ\s+ÙØ§Øª|\s+Ø§Ù„Ù…Ø§Ø¶ÙŠ)?/i },
-                    { day: 4, label: 'Ø§Ù„Ø®Ù…ÙŠØ³ Ø§Ù„Ù„ÙŠ ÙØ§Øª', regex: /(?:last\s+|on\s+|ÙŠÙˆÙ…\s+)?(thursday|Ø§Ù„Ø®Ù…ÙŠØ³)(?:\s+Ø§Ù„Ù„ÙŠ\s+ÙØ§Øª|\s+Ø§Ù„Ù…Ø§Ø¶ÙŠ)?/i },
-                    { day: 5, label: 'Ø§Ù„Ø¬Ù…Ø¹Ø© Ø§Ù„Ù„ÙŠ ÙØ§Øª', regex: /(?:last\s+|on\s+|ÙŠÙˆÙ…\s+)?(friday|Ø§Ù„Ø¬Ù…Ø¹Ù‡)(?:\s+Ø§Ù„Ù„ÙŠ\s+ÙØ§Øª|\s+Ø§Ù„Ù…Ø§Ø¶ÙŠ)?/i },
-                    { day: 6, label: 'Ø§Ù„Ø³Ø¨Øª Ø§Ù„Ù„ÙŠ ÙØ§Øª', regex: /(?:last\s+|on\s+|ÙŠÙˆÙ…\s+)?(saturday|Ø§Ù„Ø³Ø¨Øª)(?:\s+Ø§Ù„Ù„ÙŠ\s+ÙØ§Øª|\s+Ø§Ù„Ù…Ø§Ø¶ÙŠ)?/i }
+                    { day: 0, label: 'الأحد اللي فات', regex: /(?:last\s+|on\s+|يوم\s+)?(sunday|الاحد|الحد)(?:\s+اللي\s+فات|\s+الماضي)?/i },
+                    { day: 1, label: 'الإثنين اللي فات', regex: /(?:last\s+|on\s+|يوم\s+)?(monday|الاتنين|الاثنين)(?:\s+اللي\s+فات|\s+الماضي)?/i },
+                    { day: 2, label: 'الثلاثاء اللي فات', regex: /(?:last\s+|on\s+|يوم\s+)?(tuesday|التلات|الثلاثاء)(?:\s+اللي\s+فات|\s+الماضي)?/i },
+                    { day: 3, label: 'الأربعاء اللي فات', regex: /(?:last\s+|on\s+|يوم\s+)?(wednesday|الاربع|الاربعاء)(?:\s+اللي\s+فات|\s+الماضي)?/i },
+                    { day: 4, label: 'الخميس اللي فات', regex: /(?:last\s+|on\s+|يوم\s+)?(thursday|الخميس)(?:\s+اللي\s+فات|\s+الماضي)?/i },
+                    { day: 5, label: 'الجمعة اللي فات', regex: /(?:last\s+|on\s+|يوم\s+)?(friday|الجمعه)(?:\s+اللي\s+فات|\s+الماضي)?/i },
+                    { day: 6, label: 'السبت اللي فات', regex: /(?:last\s+|on\s+|يوم\s+)?(saturday|السبت)(?:\s+اللي\s+فات|\s+الماضي)?/i }
                 ];
 
                 for (const w of weekdays) {
@@ -814,24 +814,24 @@
         }
 
         function arStripPrefix(token) {
-            const mLong = token.match(/^(ÙˆØ§Ù„|Ø¨Ø§Ù„|ÙƒØ§Ù„|ÙØ§Ù„|Ù„Ù„|Ø§Ù„)(.{2,})$/);
+            const mLong = token.match(/^(وال|بال|كال|فال|لل|ال)(.{2,})$/);
             if (mLong) return mLong[2];
-            const mShort = token.match(/^[ÙˆØ¨Ù„Ù](.{3,})$/);
+            const mShort = token.match(/^[وبلف](.{3,})$/);
             if (mShort) return mShort[1];
             return token;
         }
 
         function arStemLight(token) {
             let s = arStripPrefix(token);
-            if (s.length >= 5 && /(Ø§Øª|ÙŠÙ†|ÙˆÙ†|Ø§Ù†)$/.test(s)) s = s.slice(0, -2);
-            else if (s.length >= 4 && /[Ù‡ÙŠ]$/.test(s)) s = s.slice(0, -1);
+            if (s.length >= 5 && /(ات|ين|ون|ان)$/.test(s)) s = s.slice(0, -2);
+            else if (s.length >= 4 && /[هي]$/.test(s)) s = s.slice(0, -1);
             return s;
         }
 
         function isCloseWord(a, b) {
             if (a === b) return true;
             if (a.length < 4 || b.length < 4 || Math.abs(a.length - b.length) > 1) return false;
-            // Handle single adjacent transposition (e.g. Ù…Ø¯Ø±Ø§Ø³ <-> Ù…Ø¯Ø§Ø±Ø³)
+            // Handle single adjacent transposition (e.g. مدراس <-> مدارس)
             if (a.length === b.length) {
                 const diffsIdx = [];
                 for (let k = 0; k < a.length; k++) if (a[k] !== b[k]) diffsIdx.push(k);
@@ -853,7 +853,7 @@
         function findMatchingPresetsForName(catName) {
             const normName = normAr(catName || '');
             if (!normName) return [];
-            const nameTokens = normName.split(/[\s\/ØŒ,+-]+/).filter(Boolean);
+            const nameTokens = normName.split(/[\s\/،,+-]+/).filter(Boolean);
             const nameForms = new Set();
             nameTokens.forEach(t => { nameForms.add(t); nameForms.add(arStripPrefix(t)); nameForms.add(arStemLight(t)); });
             const matched = [];
@@ -886,7 +886,7 @@
         }
 
         function detectCategorySmart(normText) {
-            const rawTokens = normText.split(/\s+/).map(t => t.replace(/[.,!ØŸØŒ()]/g, '')).filter(Boolean);
+            const rawTokens = normText.split(/\s+/).map(t => t.replace(/[.,!؟،()]/g, '')).filter(Boolean);
             const tokenSet = new Set();
             const stemSet = new Set();
             const strippedText = rawTokens.map(t => arStripPrefix(t)).join(' ');
@@ -898,7 +898,7 @@
                 stemSet.add(stemmed);
             });
 
-            const genericNameWords = new Set(['Ùˆ', 'ÙÙŠ', 'Ù…Ù†', 'Ù…ØµØ§Ø±ÙŠÙ', 'Ù…ØµØ±ÙˆÙ', 'Ù…ØµØ±ÙˆÙØ§Øª']);
+            const genericNameWords = new Set(['و', 'في', 'من', 'مصاريف', 'مصروف', 'مصروفات']);
             const defaultIds = new Set(DEFAULT_CATEGORIES.map(c => c.id));
             let bestCat = null;
             let bestScore = 0;
@@ -906,7 +906,7 @@
             for (const cat of categories) {
                 let score = 0;
                 const normName = normAr(cat.name);
-                const nameWords = normName.split(/[\s\/ØŒ,+-]+/).filter(w => w && w.length >= 2 && !genericNameWords.has(arStripPrefix(w)));
+                const nameWords = normName.split(/[\s\/،,+-]+/).filter(w => w && w.length >= 2 && !genericNameWords.has(arStripPrefix(w)));
 
                 // Strong priority when the user's text directly mentions the category name
                 if (normName && normName.includes(' ')) {
@@ -944,7 +944,7 @@
                     }
                 }
 
-                // Prefer user-added custom categories on ties (e.g., user added "ØµØ­Ø©" alongside "Ø§Ù„Ø¨ÙŠØª ÙˆØ§Ù„Ø£Ø³Ø±Ø©")
+                // Prefer user-added custom categories on ties (e.g., user added "صحة" alongside "البيت والأسرة")
                 const isCustom = !defaultIds.has(cat.id);
                 const adjustedScore = score > 0 ? score + (isCustom ? 0.15 : 0) : 0;
                 if (adjustedScore > bestScore) {
@@ -966,33 +966,33 @@
             const categoryDetected = !!matchedCat;
 
             const stopWords = [
-                'ØµØ±ÙØª', 'Ø¯ÙØ¹Øª', 'Ø­Ø§Ø³Ø¨Øª', 'Ø§Ø´ØªØ±ÙŠØª', 'Ø¬Ø¨Øª', 'Ø¯ÙØ¹Ù†Ø§', 'ØµØ±ÙÙ†Ø§', 'Ø´Ø±ÙŠØª', 'Ø§ØªØ¹Ø´ÙŠØª', 'Ø§ØªØºØ¯ÙŠØª', 'ÙØ·Ø±Øª', 'Ø´Ø­Ù†Øª', 'Ø­Ø¬Ø²Øª',
-                'ÙÙŠ', 'Ø¹Ù„Ù‰', 'Ø¹Ù„ÙŠ', 'Ø§Ù„Ù‰', 'Ù…Ù†', 'Ø¹Ù†', 'ÙŠÙˆÙ…', 'Ù„ÙŠ', 'Ù„', 'Ø¨', 'Ø§Ù„Ù„ÙŠ', 'ÙØ§Øª', 'Ø§Ù„Ù…Ø§Ø¶ÙŠ', 'Ø¹Ù„Ø´Ø§Ù†', 'Ø¹Ø´Ø§Ù†', 'Ù„Ø§Ù†ÙŠ',
-                'Ø§Ù„Ù†Ù‡Ø§Ø±Ø¯Ù‡', 'Ø§Ù„Ù†Ù‡Ø§Ø±Ø¯Ø©', 'Ø§Ù…Ø¨Ø§Ø±Ø­', 'Ø§Ù…Ø³', 'Ø§ÙˆÙ„', 'Ø§Ù„ÙŠÙˆÙ…', 'Ù…Ù†Ø°', 'Ø¨ØªØ§Ø¹', 'Ø¨ØªØ§Ø¹Ù‡', 'Ø¨ØªØ§Ø¹Øª', 'Ø­Ø§Ø¬Ø©', 'Ø­Ø§Ø¬Ù‡', 'Ø­Ø§Ø¬Ø§Øª',
-                'Ø¬Ù†ÙŠÙ‡', 'Ø¬Ù†ÙŠØ©', 'Ø¬Ø¨ÙŠØ©', 'Ø¬Ù†ÙŠÙ‡Ø§', 'Ø¬Ù†ÙŠÙ‡Ø§Øª', 'Ù…ØµØ±ÙŠ', 'Ù…ØµØ±ÙŠØ©', 'Ù‚Ø±ÙˆØ´', 'Ù‚Ø±Ø´', 'Ø¬', 'ÙˆÙ†Øµ',
+                'صرفت', 'دفعت', 'حاسبت', 'اشتريت', 'جبت', 'دفعنا', 'صرفنا', 'شريت', 'اتعشيت', 'اتغديت', 'فطرت', 'شحنت', 'حجزت',
+                'في', 'على', 'علي', 'الى', 'من', 'عن', 'يوم', 'لي', 'ل', 'ب', 'اللي', 'فات', 'الماضي', 'علشان', 'عشان', 'لاني',
+                'النهارده', 'النهاردة', 'امبارح', 'امس', 'اول', 'اليوم', 'منذ', 'بتاع', 'بتاعه', 'بتاعت', 'حاجة', 'حاجه', 'حاجات',
+                'جنيه', 'جنية', 'جبية', 'جنيها', 'جنيهات', 'مصري', 'مصرية', 'قروش', 'قرش', 'ج', 'ونص',
                 'spent', 'paid', 'bought', 'for', 'on', 'at', 'in', 'last', 'this', 'i', 'egp', 'le', 'pound', 'pounds', 'yesterday', 'today'
             ];
             const normStopWords = stopWords.map(sw => normAr(sw));
 
-            const eastern = ['Ù ', 'Ù¡', 'Ù¢', 'Ù£', 'Ù¤', 'Ù¥', 'Ù¦', 'Ù§', 'Ù¨', 'Ù©'];
-            let words = text.replace(/[Ù -Ù©]/g, d => eastern.indexOf(d)).split(/\s+/);
+            const eastern = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+            let words = text.replace(/[٠-٩]/g, d => eastern.indexOf(d)).split(/\s+/);
             if (amount !== null) {
                 const amtStr = String(amount);
                 words = words.filter(w => {
-                    const cleaned = normAr(w).replace(/^[ÙˆØ¨]/, '').replace(/[.,!ØŸØŒ]/g, '');
+                    const cleaned = normAr(w).replace(/^[وب]/, '').replace(/[.,!؟،]/g, '');
                     return cleaned !== amtStr && w !== amtStr;
                 });
             }
             if (matchedPhrase) {
                 const phraseWords = normAr(matchedPhrase).split(/\s+/);
-                words = words.filter(w => !phraseWords.includes(normAr(w).replace(/[.,!ØŸØŒ]/g, '')));
+                words = words.filter(w => !phraseWords.includes(normAr(w).replace(/[.,!؟،]/g, '')));
             }
 
             let cleanNote = words
                 .map(w => {
-                    let cleaned = w.replace(/[.,!ØŸØŒ]/g, '').trim();
-                    if (/^Ø¨Ù€/.test(cleaned) || /^Ø¨\d/.test(cleaned)) {
-                        cleaned = cleaned.replace(/^Ø¨Ù€?/, '');
+                    let cleaned = w.replace(/[.,!؟،]/g, '').trim();
+                    if (/^بـ/.test(cleaned) || /^ب\d/.test(cleaned)) {
+                        cleaned = cleaned.replace(/^بـ?/, '');
                     }
                     return cleaned;
                 })
@@ -1024,7 +1024,7 @@
             const rawText = inp.value.trim();
 
             if (!rawText) {
-                window.showToast('Ø§ÙƒØªØ¨ Ø£Ùˆ Ù‚ÙˆÙ„ Ø§Ù„Ø¬Ù…Ù„Ø© Ø§Ù„Ø£ÙˆÙ„');
+                window.showToast('اكتب أو قول الجملة الأول');
                 return;
             }
 
@@ -1043,7 +1043,7 @@
             fb.classList.remove('hidden', 'warning', 'success');
             if (parsed.amount && parsed.amount > 0 && parsed.categoryDetected) {
                 fb.classList.add('success');
-                fb.innerHTML = `âœ… ØªÙ… ÙÙ‡Ù…: <strong>${parsed.amount} Ø¬.Ù…</strong> ÙÙŠ Ù‚Ø·Ø§Ø¹ <strong>${parsed.category.name}</strong> (${parsed.dateLabel} - ${parsed.date}) â€” "${parsed.note}"`;
+                fb.innerHTML = `✅ تم فهم: <strong>${parsed.amount} ج.م</strong> في قطاع <strong>${parsed.category.name}</strong> (${parsed.dateLabel} - ${parsed.date}) — "${parsed.note}"`;
 
                 if (document.getElementById('autoSaveVoiceCheck').checked) {
                     saveExpense();
@@ -1052,12 +1052,12 @@
             } else {
                 fb.classList.add('warning');
                 const catMsg = parsed.categoryDetected
-                    ? `Ù‚Ø·Ø§Ø¹ <strong>${parsed.category.name}</strong>`
-                    : `Ù„Ù… ÙŠØªÙ… ØªØ­Ø¯ÙŠØ¯ Ø§Ù„Ù‚Ø·Ø§Ø¹ (Ø§Ø®ØªØ±Ù‡ ÙŠØ¯ÙˆÙŠØ§Ù‹)`;
+                    ? `قطاع <strong>${parsed.category.name}</strong>`
+                    : `لم يتم تحديد القطاع (اختره يدوياً)`;
                 const amtMsg = parsed.amount
-                    ? `<strong>${parsed.amount} Ø¬.Ù…</strong>`
-                    : `Ù„Ù… ÙŠØªÙ… Ø§Ù„ØªØ¹Ø±Ù Ø¹Ù„Ù‰ Ø§Ù„Ù…Ø¨Ù„Øº`;
-                fb.innerHTML = `âš ï¸ ${amtMsg} | ${catMsg} | Ø§Ù„ØªØ§Ø±ÙŠØ®: <strong>${parsed.dateLabel} (${parsed.date})</strong>`;
+                    ? `<strong>${parsed.amount} ج.م</strong>`
+                    : `لم يتم التعرف على المبلغ`;
+                fb.innerHTML = `⚠️ ${amtMsg} | ${catMsg} | التاريخ: <strong>${parsed.dateLabel} (${parsed.date})</strong>`;
                 if (!parsed.amount) {
                     document.getElementById('amountInput').focus();
                 }
@@ -1068,11 +1068,11 @@
         function toggleVoiceRecognition() {
             const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
             const fb = document.getElementById('parseFeedback');
-            if (!SR) { fb.classList.remove('hidden','success'); fb.classList.add('warning'); fb.innerHTML = 'âš ï¸ Ø§Ø³ØªØ®Ø¯Ù… Ø²Ø± Ø§Ù„Ù…Ø§ÙŠÙƒ ÙÙŠ ÙƒÙŠØ¨ÙˆØ±Ø¯ Ø§Ù„Ù…ÙˆØ¨Ø§ÙŠÙ„ Ø¯Ø§Ø®Ù„ Ø§Ù„Ø®Ø§Ù†Ø© Ø§Ù„Ù„ÙŠ ÙÙˆÙ‚.'; document.getElementById('smartTextInput').focus(); return; }
+            if (!SR) { fb.classList.remove('hidden','success'); fb.classList.add('warning'); fb.innerHTML = '⚠️ استخدم زر المايك في كيبورد الموبايل داخل الخانة اللي فوق.'; document.getElementById('smartTextInput').focus(); return; }
             if (isRecording && recognition) { recognition.stop(); return; }
             try {
                 recognition = new SR(); recognition.lang = 'ar-EG'; recognition.interimResults = true; recognition.maxAlternatives = 1;
-                recognition.onstart = () => { isRecording = true; document.getElementById('micBtn').classList.add('recording'); document.getElementById('micBtnText').textContent = 'Ø¬Ø§Ø±ÙŠ Ø§Ù„Ø§Ø³ØªÙ…Ø§Ø¹... Ø§ØªÙƒÙ„Ù… Ø¯Ù„ÙˆÙ‚ØªÙŠ'; fb.classList.add('hidden'); };
+                recognition.onstart = () => { isRecording = true; document.getElementById('micBtn').classList.add('recording'); document.getElementById('micBtnText').textContent = 'جاري الاستماع... اتكلم دلوقتي'; fb.classList.add('hidden'); };
                 recognition.onresult = (e) => {
                     let tr = ''; for (let i = e.resultIndex; i < e.results.length; i++) tr += e.results[i][0].transcript;
                     document.getElementById('smartTextInput').value = tr;
@@ -1080,13 +1080,13 @@
                 };
                 recognition.onerror = (e) => {
                     isRecording = false; resetMic(); fb.classList.remove('hidden','success'); fb.classList.add('warning');
-                    fb.innerHTML = e.error === 'not-allowed' ? 'ðŸŽ™ï¸ Ø§Ø³Ù…Ø­ Ù„Ù„Ù…ØªØµÙØ­ Ø¨Ø§Ù„ÙˆØµÙˆÙ„ Ø¥Ù„Ù‰ Ø§Ù„Ù…ÙŠÙƒØ±ÙˆÙÙˆÙ† Ù…Ù† Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª Ø§Ù„Ù…ÙˆÙ‚Ø¹.' : 'Ù„Ù… Ø£Ø³Ù…Ø¹ ØµÙˆØªØ§Ù‹ ÙˆØ§Ø¶Ø­Ø§Ù‹ØŒ Ø­Ø§ÙˆÙ„ Ù…Ø±Ø© Ø£Ø®Ø±Ù‰.';
+                    fb.innerHTML = e.error === 'not-allowed' ? '🎙️ اسمح للمتصفح بالوصول إلى الميكروفون من إعدادات الموقع.' : 'لم أسمع صوتاً واضحاً، حاول مرة أخرى.';
                 };
                 recognition.onend = () => { isRecording = false; resetMic(); };
                 recognition.start();
             } catch (err) { resetMic(); }
         }
-        function resetMic() { document.getElementById('micBtn').classList.remove('recording'); document.getElementById('micBtnText').textContent = 'Ø§Ø¶ØºØ· ÙˆØªÙƒÙ„Ù… Ø¨Ø§Ù„Ø¹Ø§Ù…ÙŠØ©'; }
+        function resetMic() { document.getElementById('micBtn').classList.remove('recording'); document.getElementById('micBtnText').textContent = 'اضغط وتكلم بالعامية'; }
 
         function initTheme() {
             const s = localStorage.getItem('masarifi_theme');
@@ -1128,20 +1128,20 @@
             if (selectedFixedExpenseId && !remaining.some(f => f.id === selectedFixedExpenseId)) {
                 selectedFixedExpenseId = null;
             }
-            badgeEl.textContent = `${remaining.length} Ù…ØªØ¨Ù‚ÙŠ`;
+            badgeEl.textContent = `${remaining.length} متبقي`;
             if (!remaining.length) {
-                listEl.innerHTML = '<div class="fixed-empty-done" style="width:100%;">âœ… ØªÙ… ØªØ³Ø¬ÙŠÙ„ ÙƒÙ„ Ø§Ù„Ù…ØµØ§Ø±ÙŠÙ Ø§Ù„Ø«Ø§Ø¨ØªØ© Ù„Ù‡Ø°Ø§ Ø§Ù„Ø´Ù‡Ø±</div>';
+                listEl.innerHTML = '<div class="fixed-empty-done" style="width:100%;">✅ تم تسجيل كل المصاريف الثابتة لهذا الشهر</div>';
                 bannerEl.classList.add('hidden');
                 return;
             }
             listEl.innerHTML = remaining.map(f => {
                 const isSel = f.id === selectedFixedExpenseId;
-                const amtLabel = f.amount > 0 ? `${f.amount.toLocaleString('en-US')} Ø¬.Ù…` : 'Ù…ØªØºÙŠØ±';
+                const amtLabel = f.amount > 0 ? `${f.amount.toLocaleString('en-US')} ج.م` : 'متغير';
                 return `<button type="button" onclick="selectFixedExpense('${f.id}')" class="fixed-chip btn-press ${isSel ? 'selected' : ''}"><span>${esc(f.title)}</span><span class="fixed-chip-amt">${amtLabel}</span></button>`;
             }).join('');
             if (selectedFixedExpenseId) {
                 const sel = remaining.find(f => f.id === selectedFixedExpenseId);
-                document.getElementById('fixedSelectedText').textContent = `ØªÙ… Ø§Ø®ØªÙŠØ§Ø± Â«${sel.title}Â» â€” Ø¹Ø¯Ù‘Ù„ Ø§Ù„Ù…Ø¨Ù„Øº Ø¥Ù† Ù„Ø²Ù… ÙˆØ§Ø¶ØºØ· "Ø¥Ø¶Ø§ÙØ© Ø§Ù„Ù…ØµØ±ÙˆÙ"`;
+                document.getElementById('fixedSelectedText').textContent = `تم اختيار «${sel.title}» — عدّل المبلغ إن لزم واضغط "إضافة المصروف"`;
                 bannerEl.classList.remove('hidden');
             } else {
                 bannerEl.classList.add('hidden');
@@ -1165,7 +1165,7 @@
             }
             renderFixedExpensesEntry();
             amtEl.focus();
-            window.showToast(`ØªÙ…Øª ØªØ¹Ø¨Ø¦Ø© Â«${f.title}Â» â€” Ø±Ø§Ø¬Ø¹ ÙˆØ§Ø¶ØºØ· Ø¥Ø¶Ø§ÙØ© Ø§Ù„Ù…ØµØ±ÙˆÙ`);
+            window.showToast(`تمت تعبئة «${f.title}» — راجع واضغط إضافة المصروف`);
         }
 
         function clearSelectedFixedExpense() {
@@ -1174,11 +1174,11 @@
         }
 
 
-        // ================= Ø§Ù„ÙÙˆØ§ØªÙŠØ± (Receipts) =================
+        // ================= الفواتير (Receipts) =================
         let pendingReceipt = null; // { blob, url }
 
         function openReceiptSheet() {
-            if (!window.currentUser) { window.showToast('Ø³Ø¬Ù‘Ù„ Ø§Ù„Ø¯Ø®ÙˆÙ„ Ø£ÙˆÙ„Ø§Ù‹'); return; }
+            if (!window.currentUser) { window.showToast('سجّل الدخول أولاً'); return; }
             document.getElementById('receiptSheet').classList.remove('hidden');
         }
         function closeReceiptSheet() { document.getElementById('receiptSheet').classList.add('hidden'); }
@@ -1222,15 +1222,15 @@
                 pendingReceipt = { blob, url: URL.createObjectURL(blob) };
                 document.getElementById('receiptPreviewImg').src = pendingReceipt.url;
                 document.getElementById('receiptPreview').classList.add('show');
-                document.getElementById('attachReceiptBtn').querySelector('span').textContent = 'ØªØºÙŠÙŠØ± Ø§Ù„ÙØ§ØªÙˆØ±Ø©';
-            } catch (err) { window.showToast('ØªØ¹Ø°Ø± Ù‚Ø±Ø§Ø¡Ø© Ø§Ù„ØµÙˆØ±Ø©'); }
+                document.getElementById('attachReceiptBtn').querySelector('span').textContent = 'تغيير الفاتورة';
+            } catch (err) { window.showToast('تعذر قراءة الصورة'); }
         }
         function clearPendingReceipt() {
             if (pendingReceipt && pendingReceipt.url) URL.revokeObjectURL(pendingReceipt.url);
             pendingReceipt = null;
             document.getElementById('receiptPreview').classList.remove('show');
             document.getElementById('receiptPreviewImg').removeAttribute('src');
-            document.getElementById('attachReceiptBtn').querySelector('span').textContent = 'Ø¥Ø±ÙØ§Ù‚ ÙØ§ØªÙˆØ±Ø©';
+            document.getElementById('attachReceiptBtn').querySelector('span').textContent = 'إرفاق فاتورة';
         }
         document.getElementById('receiptCameraInput').addEventListener('change', onReceiptChosen);
         document.getElementById('receiptGalleryInput').addEventListener('change', onReceiptChosen);
@@ -1239,20 +1239,20 @@
             const ex = expenses.find(x => x.id === expenseId);
             if (!ex || !ex.receiptId) return;
             const box = document.getElementById('receiptView'), img = document.getElementById('receiptViewImg'), ld = document.getElementById('receiptViewLoading');
-            img.classList.add('hidden'); ld.classList.remove('hidden'); ld.textContent = 'Ø¬Ø§Ø±ÙŠ ØªØ­Ù…ÙŠÙ„ Ø§Ù„ÙØ§ØªÙˆØ±Ø©...';
+            img.classList.add('hidden'); ld.classList.remove('hidden'); ld.textContent = 'جاري تحميل الفاتورة...';
             box.classList.remove('hidden');
             try {
                 if (!window.loadReceiptFromCloud) throw new Error('no cloud');
                 const url = await window.loadReceiptFromCloud(ex.receiptId);
                 img.src = url; img.classList.remove('hidden'); ld.classList.add('hidden');
-            } catch (err) { ld.textContent = 'ØªØ¹Ø°Ø± ØªØ­Ù…ÙŠÙ„ Ø§Ù„ÙØ§ØªÙˆØ±Ø©'; }
+            } catch (err) { ld.textContent = 'تعذر تحميل الفاتورة'; }
         }
         function closeReceiptView() { document.getElementById('receiptView').classList.add('hidden'); }
 
         async function saveExpense() {
             const amtEl = document.getElementById('amountInput'), noteEl = document.getElementById('noteInput'), dtEl = document.getElementById('dateInput');
             const amount = parseFloat(amtEl.value);
-            if (!amount || amount <= 0) { window.showToast('Ù…Ù† ÙØ¶Ù„Ùƒ Ø£Ø¯Ø®Ù„ Ù…Ø¨Ù„ØºØ§Ù‹ ØµØ­ÙŠØ­Ø§Ù‹'); amtEl.focus(); return; }
+            if (!amount || amount <= 0) { window.showToast('من فضلك أدخل مبلغاً صحيحاً'); amtEl.focus(); return; }
             const expId = 'exp_' + Date.now();
             let receiptId = null;
             if (pendingReceipt) {
@@ -1263,7 +1263,7 @@
                     receiptId = await window.uploadReceiptToCloud(pendingReceipt.blob, expId);
                 } catch (err) {
                     btn.disabled = false;
-                    window.showToast('ØªØ¹Ø°Ø± Ø±ÙØ¹ Ø§Ù„ÙØ§ØªÙˆØ±Ø©. Ø§Ù„Ù…ØµØ±ÙˆÙ Ù„Ù… ÙŠÙØ­ÙØ¸ØŒ Ø­Ø§ÙˆÙ„ ØªØ§Ù†ÙŠ');
+                    window.showToast('تعذر رفع الفاتورة. المصروف لم يُحفظ، حاول تاني');
                     return;
                 }
                 btn.disabled = false;
@@ -1285,19 +1285,19 @@
                 saveSettings();
             }
             amtEl.value = ''; noteEl.value = ''; document.getElementById('smartTextInput').value = ''; clearPendingReceipt();
-            window.showToast(completedFixedTitle ? `ØªÙ…Øª Ø¥Ø¶Ø§ÙØ© Â«${completedFixedTitle}Â» (${amount.toLocaleString('en-US')} Ø¬.Ù…) ÙˆØ¥Ø®ÙØ§Ø¤Ù‡ Ù„Ø¨Ø§Ù‚ÙŠ Ø§Ù„Ø´Ù‡Ø±` : `ØªÙ…Øª Ø¥Ø¶Ø§ÙØ© ${amount.toLocaleString('en-US')} Ø¬.Ù…`);
+            window.showToast(completedFixedTitle ? `تمت إضافة «${completedFixedTitle}» (${amount.toLocaleString('en-US')} ج.م) وإخفاؤه لباقي الشهر` : `تمت إضافة ${amount.toLocaleString('en-US')} ج.م`);
         }
 
         function esc(s) { return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
         function txHTML(i) {
             const c = getCategoryById(i.categoryId);
-            return `<div class="tx-item"><div class="tx-left"><div class="cat-icon" style="background:${c.bg};flex-shrink:0;">${c.svg}</div><div class="tx-info"><div class="tx-title"><span>${esc(i.note||c.name)}</span>${i.isSample?'<span class="badge-sample">ØªØ¬Ø±ÙŠØ¨ÙŠ</span>':''}${i.receiptId?`<button type="button" class="receipt-chip btn-press" onclick="viewReceipt('${i.id}')" title="Ø¹Ø±Ø¶ Ø§Ù„ÙØ§ØªÙˆØ±Ø©">ðŸ§¾</button>`:''}</div><div class="tx-meta">${esc(c.name)} â€¢ ${i.date}</div></div></div><div class="tx-right"><span class="tx-amount">${i.amount.toLocaleString('en-US')} Ø¬.Ù…</span><button type="button" onclick="deleteTransaction('${i.id}')" class="del-btn btn-press">âœ•</button></div></div>`;
+            return `<div class="tx-item"><div class="tx-left"><div class="cat-icon" style="background:${c.bg};flex-shrink:0;">${c.svg}</div><div class="tx-info"><div class="tx-title"><span>${esc(i.note||c.name)}</span>${i.isSample?'<span class="badge-sample">تجريبي</span>':''}${i.receiptId?`<button type="button" class="receipt-chip btn-press" onclick="viewReceipt('${i.id}')" title="عرض الفاتورة">🧾</button>`:''}</div><div class="tx-meta">${esc(c.name)} • ${i.date}</div></div></div><div class="tx-right"><span class="tx-amount">${i.amount.toLocaleString('en-US')} ج.م</span><button type="button" onclick="deleteTransaction('${i.id}')" class="del-btn btn-press">✕</button></div></div>`;
         }
-        function deleteTransaction(id) { const gone = expenses.find(x => x.id === id); if (gone && gone.receiptId && window.deleteReceiptFromCloud) window.deleteReceiptFromCloud(gone.receiptId); expenses = expenses.filter(x => x.id !== id); saveData(); if (!document.getElementById('tab-analytics').classList.contains('hidden')) renderAnalytics(); window.showToast('ØªÙ… Ø­Ø°Ù Ø§Ù„Ù…Ø¹Ø§Ù…Ù„Ø©'); }
+        function deleteTransaction(id) { const gone = expenses.find(x => x.id === id); if (gone && gone.receiptId && window.deleteReceiptFromCloud) window.deleteReceiptFromCloud(gone.receiptId); expenses = expenses.filter(x => x.id !== id); saveData(); if (!document.getElementById('tab-analytics').classList.contains('hidden')) renderAnalytics(); window.showToast('تم حذف المعاملة'); }
         function renderTodayRecent() {
             const td = expenses.filter(x => x.date === getTodayISO());
-            document.getElementById('todayCountBadge').textContent = `${td.length} Ø¹Ù…Ù„ÙŠØ©`;
-            document.getElementById('todayRecentList').innerHTML = td.length ? td.slice(0,5).map(txHTML).join('') : '<div style="text-align:center;padding:16px;font-size:12px;color:var(--text-muted);">Ù„Ù… ØªØ³Ø¬Ù„ Ø£ÙŠ Ù…ØµØ§Ø±ÙŠÙ Ø§Ù„ÙŠÙˆÙ… Ø¨Ø¹Ø¯</div>';
+            document.getElementById('todayCountBadge').textContent = `${td.length} عملية`;
+            document.getElementById('todayRecentList').innerHTML = td.length ? td.slice(0,5).map(txHTML).join('') : '<div style="text-align:center;padding:16px;font-size:12px;color:var(--text-muted);">لم تسجل أي مصاريف اليوم بعد</div>';
         }
         function switchTab(t) {
             ['entry','analytics','data','settings'].forEach(x => { document.getElementById(`tab-${x}`).classList.add('hidden'); document.getElementById(`nav-${x}`).classList.remove('active'); });
@@ -1322,7 +1322,7 @@
             document.getElementById('headerMonthTotal').textContent = filterByPeriod('month').reduce((s,i)=>s+i.amount,0).toLocaleString('en-US');
             const rangeEl = document.getElementById('headerMonthRange');
             if (monthStartDate) {
-                rangeEl.textContent = `Ø¨Ø¯Ø§ÙŠØ© Ù…Ù† ${monthStartDate}`;
+                rangeEl.textContent = `بداية من ${monthStartDate}`;
                 rangeEl.classList.remove('hidden');
             } else {
                 rangeEl.classList.add('hidden');
@@ -1336,7 +1336,7 @@
         function renderAnalytics() {
             const pNote = document.getElementById('analyticsPeriodNote');
             if (currentPeriod === 'month' && monthStartDate) {
-                pNote.textContent = `ðŸ“… Ø§Ù„ØªÙ‚Ø±ÙŠØ± Ø§Ù„Ø´Ù‡Ø±ÙŠ ÙŠØ¨Ø¯Ø£ Ù…Ù†: ${monthStartDate}`;
+                pNote.textContent = `📅 التقرير الشهري يبدأ من: ${monthStartDate}`;
                 pNote.classList.remove('hidden');
             } else {
                 pNote.classList.add('hidden');
@@ -1357,21 +1357,21 @@
             if (deletedTotal > 0) sorted.push({ ...DELETED_CAT_FALLBACK, total: deletedTotal });
             sorted.sort((a, b) => b.total - a.total);
 
-            document.getElementById('kpiTotal').textContent = `${total.toLocaleString('en-US')} Ø¬.Ù…`;
+            document.getElementById('kpiTotal').textContent = `${total.toLocaleString('en-US')} ج.م`;
             document.getElementById('kpiTopCategory').textContent = sorted.length ? `${sorted[0].name} (${Math.round(sorted[0].total/total*100)}%)` : '-';
-            document.getElementById('kpiDailyAvg').textContent = `${Math.round(total/(new Set(items.map(i=>i.date)).size||1)).toLocaleString('en-US')} Ø¬.Ù…`;
+            document.getElementById('kpiDailyAvg').textContent = `${Math.round(total/(new Set(items.map(i=>i.date)).size||1)).toLocaleString('en-US')} ج.م`;
             document.getElementById('kpiCount').textContent = items.length;
             const cc = document.getElementById('chartContainer');
-            if (!sorted.length) cc.innerHTML = '<div style="padding:30px;font-size:12px;color:var(--text-muted);">Ù„Ø§ ØªÙˆØ¬Ø¯ Ù…ØµØ§Ø±ÙŠÙ</div>';
+            if (!sorted.length) cc.innerHTML = '<div style="padding:30px;font-size:12px;color:var(--text-muted);">لا توجد مصاريف</div>';
             else if (currentChartType === 'doughnut') {
                 const sz=190, sw=28, r=(sz-sw)/2, circ=2*Math.PI*r; let off=0;
                 const circles = sorted.map(c=>{ const p=c.total/total, da=`${p*circ} ${circ}`, doff=-off*circ; off+=p; return `<circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="transparent" stroke="${c.color}" stroke-width="${sw}" stroke-dasharray="${da}" stroke-dashoffset="${doff}"/>`; }).join('');
-                cc.innerHTML = `<div style="position:relative;width:${sz}px;height:${sz}px;"><svg width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}" style="transform:rotate(-90deg);">${circles}</svg><div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;"><span style="font-size:10px;color:var(--text-muted);">Ø§Ù„Ø¥Ø¬Ù…Ø§Ù„ÙŠ</span><span style="font-size:15px;font-weight:900;">${total.toLocaleString('en-US')}</span><span style="font-size:10px;color:var(--text-muted);">Ø¬.Ù…</span></div></div>`;
+                cc.innerHTML = `<div style="position:relative;width:${sz}px;height:${sz}px;"><svg width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}" style="transform:rotate(-90deg);">${circles}</svg><div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;"><span style="font-size:10px;color:var(--text-muted);">الإجمالي</span><span style="font-size:15px;font-weight:900;">${total.toLocaleString('en-US')}</span><span style="font-size:10px;color:var(--text-muted);">ج.م</span></div></div>`;
             } else {
                 const mx = sorted[0].total;
                 cc.innerHTML = `<div style="width:100%;height:190px;display:flex;align-items:flex-end;justify-content:space-around;gap:6px;padding:10px 4px 0 4px;border-bottom:1.5px solid var(--border-color);">${sorted.map(c=>`<div style="display:flex;flex-direction:column;align-items:center;flex:1;gap:4px;"><span style="font-size:10px;font-weight:800;">${c.total>=1000?(c.total/1000).toFixed(1)+'k':c.total}</span><div style="width:24px;height:${Math.max(8,Math.round(c.total/mx*130))}px;background:${c.color};border-radius:6px 6px 2px 2px;"></div><span style="font-size:10px;font-weight:800;">${esc(c.name.split(' ')[0])}</span></div>`).join('')}</div>`;
             }
-            document.getElementById('categoryBreakdownList').innerHTML = sorted.map(c=>{ const p=Math.round(c.total/total*100); return `<div onclick="toggleCatFilter('${c.id}')" class="breakdown-item ${selectedAnalyticsCategoryId===c.id?'active-cat':''}"><div style="display:flex;justify-content:space-between;font-size:12px;"><span><strong>${esc(c.name)}</strong></span><span><strong>${c.total.toLocaleString('en-US')} Ø¬.Ù…</strong> (${p}%)</span></div><div class="progress-track"><div class="progress-fill" style="width:${p}%;background:${c.color};"></div></div></div>`; }).join('');
+            document.getElementById('categoryBreakdownList').innerHTML = sorted.map(c=>{ const p=Math.round(c.total/total*100); return `<div onclick="toggleCatFilter('${c.id}')" class="breakdown-item ${selectedAnalyticsCategoryId===c.id?'active-cat':''}"><div style="display:flex;justify-content:space-between;font-size:12px;"><span><strong>${esc(c.name)}</strong></span><span><strong>${c.total.toLocaleString('en-US')} ج.م</strong> (${p}%)</span></div><div class="progress-track"><div class="progress-fill" style="width:${p}%;background:${c.color};"></div></div></div>`; }).join('');
             let list = [...items];
             if (selectedAnalyticsCategoryId) {
                 if (selectedAnalyticsCategoryId === DELETED_CAT_FALLBACK.id) {
@@ -1386,13 +1386,13 @@
             const q = (document.getElementById('searchTxInput').value||'').trim().toLowerCase();
             if (q) list = list.filter(i => (i.note||'').toLowerCase().includes(q) || getCategoryById(i.categoryId).name.toLowerCase().includes(q));
             list.sort((a,b)=>new Date(b.date)-new Date(a.date));
-            document.getElementById('listCountBadge').textContent = `${list.length} Ø¹Ù…Ù„ÙŠØ©`;
-            document.getElementById('transactionsList').innerHTML = list.length ? list.map(txHTML).join('') : '<div style="text-align:center;padding:24px;font-size:12px;color:var(--text-muted);">Ù„Ø§ ØªÙˆØ¬Ø¯ Ù…Ø¹Ø§Ù…Ù„Ø§Øª Ù…Ø·Ø§Ø¨Ù‚Ø©</div>';
+            document.getElementById('listCountBadge').textContent = `${list.length} عملية`;
+            document.getElementById('transactionsList').innerHTML = list.length ? list.map(txHTML).join('') : '<div style="text-align:center;padding:24px;font-size:12px;color:var(--text-muted);">لا توجد معاملات مطابقة</div>';
         }
 
         function renderColorPicker() {
             document.getElementById('catColorPicker').innerHTML = COLOR_PRESETS.map(col =>
-                `<button type="button" onclick="pickNewCatColor('${col}')" class="color-swatch btn-press ${col === newCatColor ? 'selected' : ''}" style="background:${col};" aria-label="Ù„ÙˆÙ†"></button>`
+                `<button type="button" onclick="pickNewCatColor('${col}')" class="color-swatch btn-press ${col === newCatColor ? 'selected' : ''}" style="background:${col};" aria-label="لون"></button>`
             ).join('');
         }
         function pickNewCatColor(col) { newCatColor = col; renderColorPicker(); renderIconPicker(); }
@@ -1414,11 +1414,11 @@
                 renderIconPicker();
             }
             if (keywords.length) {
-                const sample = keywords.slice(0, 6).join('ØŒ ');
-                hint.textContent = `âœ¨ Ø³ÙŠØªØ¹Ø±Ù Ø§Ù„ØªØ­Ù„ÙŠÙ„ Ø§Ù„Ø°ÙƒÙŠ ØªÙ„Ù‚Ø§Ø¦ÙŠØ§Ù‹ Ø¹Ù„Ù‰ ÙƒÙ„Ù…Ø§Øª Ù…Ø«Ù„: ${sample}${keywords.length > 6 ? '...' : ''}`;
+                const sample = keywords.slice(0, 6).join('، ');
+                hint.textContent = `✨ سيتعرف التحليل الذكي تلقائياً على كلمات مثل: ${sample}${keywords.length > 6 ? '...' : ''}`;
                 hint.classList.remove('hidden');
             } else {
-                hint.textContent = `âœ¨ Ø³ÙŠØªØ¹Ø±Ù Ø§Ù„ØªØ­Ù„ÙŠÙ„ Ø§Ù„Ø°ÙƒÙŠ Ø¹Ù„Ù‰ Ø§Ø³Ù… Â«${name}Â» ÙˆØªØµØ±ÙŠÙØ§ØªÙ‡ØŒ ÙˆÙŠÙ…ÙƒÙ†Ùƒ Ø¥Ø¶Ø§ÙØ© ÙƒÙ„Ù…Ø§Øª Ø£Ø®Ø±Ù‰ Ø¨Ø§Ù„Ø£Ø³ÙÙ„.`;
+                hint.textContent = `✨ سيتعرف التحليل الذكي على اسم «${name}» وتصريفاته، ويمكنك إضافة كلمات أخرى بالأسفل.`;
                 hint.classList.remove('hidden');
             }
         }
@@ -1427,14 +1427,14 @@
             const nameEl = document.getElementById('newCatNameInput');
             const kwEl = document.getElementById('newCatKeywordsInput');
             const name = nameEl.value.trim();
-            if (!name) { window.showToast('Ø§ÙƒØªØ¨ Ø§Ø³Ù… Ø§Ù„Ù‚Ø·Ø§Ø¹ Ø£ÙˆÙ„Ø§Ù‹'); nameEl.focus(); return; }
+            if (!name) { window.showToast('اكتب اسم القطاع أولاً'); nameEl.focus(); return; }
             if (categories.some(c => normAr(c.name) === normAr(name))) {
-                window.showToast('Ù‡Ø°Ø§ Ø§Ù„Ù‚Ø·Ø§Ø¹ Ù…ÙˆØ¬ÙˆØ¯ Ø¨Ø§Ù„ÙØ¹Ù„');
+                window.showToast('هذا القطاع موجود بالفعل');
                 nameEl.focus();
                 return;
             }
             const auto = getAutoKeywordsForName(name);
-            const userKws = kwEl.value.split(/[,ØŒ]+/).map(s => s.trim()).filter(Boolean);
+            const userKws = kwEl.value.split(/[,،]+/).map(s => s.trim()).filter(Boolean);
             const mergedKeywords = Array.from(new Set([name, ...userKws, ...auto.keywords]));
             const newCat = hydrateCategory({
                 id: 'cat_' + Date.now(),
@@ -1448,12 +1448,12 @@
             kwEl.value = '';
             document.getElementById('autoKeywordHint').classList.add('hidden');
             saveSettings();
-            window.showToast(auto.keywords.length ? `ØªÙ…Øª Ø¥Ø¶Ø§ÙØ© Â«${name}Â» Ù…Ø¹ ${mergedKeywords.length} ÙƒÙ„Ù…Ø© Ø°ÙƒÙŠØ©` : `ØªÙ…Øª Ø¥Ø¶Ø§ÙØ© Ù‚Ø·Ø§Ø¹ Â«${name}Â»`);
+            window.showToast(auto.keywords.length ? `تمت إضافة «${name}» مع ${mergedKeywords.length} كلمة ذكية` : `تمت إضافة قطاع «${name}»`);
         }
 
         function requestDeleteCategory(id) {
             if (categories.length <= 1) {
-                window.showToast('ÙŠØ¬Ø¨ Ø§Ù„Ø¥Ø¨Ù‚Ø§Ø¡ Ø¹Ù„Ù‰ Ù‚Ø·Ø§Ø¹ ÙˆØ§Ø­Ø¯ Ø¹Ù„Ù‰ Ø§Ù„Ø£Ù‚Ù„');
+                window.showToast('يجب الإبقاء على قطاع واحد على الأقل');
                 return;
             }
             const c = categories.find(x => x.id === id);
@@ -1473,21 +1473,21 @@
                 selectedAnalyticsCategoryId = null;
             }
             saveSettings();
-            window.showToast('ØªÙ… Ø­Ø°Ù Ø§Ù„Ù‚Ø·Ø§Ø¹');
+            window.showToast('تم حذف القطاع');
         }
 
         function saveMonthStartDate() {
             const val = document.getElementById('monthStartDateInput').value;
             monthStartDate = val && /^\d{4}-\d{2}-\d{2}$/.test(val) ? val : '';
             saveSettings();
-            window.showToast(monthStartDate ? `ÙŠØ¨Ø¯Ø£ Ø§Ù„ØªÙ‚Ø±ÙŠØ± Ø§Ù„Ø´Ù‡Ø±ÙŠ Ù…Ù† ${monthStartDate}` : 'ØªÙ… Ø§Ù„Ø±Ø¬ÙˆØ¹ Ù„Ø£ÙˆÙ„ Ø§Ù„Ø´Ù‡Ø± Ø§Ù„Ù…ÙŠÙ„Ø§Ø¯ÙŠ');
+            window.showToast(monthStartDate ? `يبدأ التقرير الشهري من ${monthStartDate}` : 'تم الرجوع لأول الشهر الميلادي');
         }
 
         function resetMonthStartDate() {
             monthStartDate = '';
             document.getElementById('monthStartDateInput').value = '';
             saveSettings();
-            window.showToast('ØªÙ… Ø§Ù„Ø±Ø¬ÙˆØ¹ Ù„Ø£ÙˆÙ„ Ø§Ù„Ø´Ù‡Ø± Ø§Ù„Ù…ÙŠÙ„Ø§Ø¯ÙŠ');
+            window.showToast('تم الرجوع لأول الشهر الميلادي');
         }
 
         function addFixedExpense() {
@@ -1496,7 +1496,7 @@
             const catEl = document.getElementById('newFixedCategorySelect');
             const title = titleEl.value.trim();
             const amount = Math.max(0, parseFloat(amtEl.value) || 0);
-            if (!title) { window.showToast('Ø§ÙƒØªØ¨ Ø§Ø³Ù… Ø§Ù„Ù…ØµØ±ÙˆÙ Ø§Ù„Ø«Ø§Ø¨Øª'); titleEl.focus(); return; }
+            if (!title) { window.showToast('اكتب اسم المصروف الثابت'); titleEl.focus(); return; }
             fixedExpenses.push({
                 id: 'fix_' + Date.now(),
                 title,
@@ -1507,29 +1507,29 @@
             titleEl.value = '';
             amtEl.value = '';
             saveSettings();
-            window.showToast(`ØªÙ…Øª Ø¥Ø¶Ø§ÙØ© Â«${title}Â» Ù„Ù„Ù…ØµØ§Ø±ÙŠÙ Ø§Ù„Ø«Ø§Ø¨ØªØ©`);
+            window.showToast(`تمت إضافة «${title}» للمصاريف الثابتة`);
         }
 
         function deleteFixedExpense(id) {
             fixedExpenses = fixedExpenses.filter(f => f.id !== id);
             if (selectedFixedExpenseId === id) selectedFixedExpenseId = null;
             saveSettings();
-            window.showToast('ØªÙ… Ø­Ø°Ù Ø§Ù„Ø¨Ù†Ø¯ Ø§Ù„Ø«Ø§Ø¨Øª');
+            window.showToast('تم حذف البند الثابت');
         }
 
         function resetFixedExpensesCycle() {
-            if (!fixedExpenses.length) return window.showToast('Ù„Ø§ ØªÙˆØ¬Ø¯ Ù…ØµØ§Ø±ÙŠÙ Ø«Ø§Ø¨ØªØ© Ø­Ø§Ù„ÙŠØ§Ù‹');
+            if (!fixedExpenses.length) return window.showToast('لا توجد مصاريف ثابتة حالياً');
             fixedExpenses.forEach(f => f.lastAddedCycle = null);
             selectedFixedExpenseId = null;
             saveSettings();
-            window.showToast('ØªÙ…Øª Ø¥Ø¹Ø§Ø¯Ø© Ø¥Ø¸Ù‡Ø§Ø± Ø¬Ù…ÙŠØ¹ Ø§Ù„Ù…ØµØ§Ø±ÙŠÙ Ø§Ù„Ø«Ø§Ø¨ØªØ© Ù„Ù‡Ø°Ø§ Ø§Ù„Ø´Ù‡Ø±');
+            window.showToast('تمت إعادة إظهار جميع المصاريف الثابتة لهذا الشهر');
         }
 
         function renderSettings() {
             document.getElementById('monthStartDateInput').value = monthStartDate || '';
             document.getElementById('monthStartStatus').textContent = monthStartDate
-                ? `âœ… Ø§Ù„ØªÙ‚Ø±ÙŠØ± Ø§Ù„Ø´Ù‡Ø±ÙŠ Ø§Ù„Ø­Ø§Ù„ÙŠ ÙŠØ¨Ø¯Ø£ Ù…Ù†: ${monthStartDate}`
-                : `â„¹ï¸ Ø§Ù„ØªÙ‚Ø±ÙŠØ± Ø§Ù„Ø´Ù‡Ø±ÙŠ ÙŠØ¨Ø¯Ø£ Ù…Ù† Ø£ÙˆÙ„ Ø§Ù„Ø´Ù‡Ø± Ø§Ù„Ù…ÙŠÙ„Ø§Ø¯ÙŠ (${getCurrentCycleKey()}-01)`;
+                ? `✅ التقرير الشهري الحالي يبدأ من: ${monthStartDate}`
+                : `ℹ️ التقرير الشهري يبدأ من أول الشهر الميلادي (${getCurrentCycleKey()}-01)`;
 
             renderColorPicker();
             renderIconPicker();
@@ -1540,10 +1540,10 @@
                         <div class="cat-icon" style="background:${c.bg};flex-shrink:0;">${c.svg}</div>
                         <div class="settings-item-info">
                             <div class="settings-item-title">${esc(c.name)}</div>
-                            <div class="settings-item-meta">${getExpandedCategoryKeywords(c).length} ÙƒÙ„Ù…Ø© Ù„Ù„ØªØ¹Ø±Ù Ø§Ù„Ø°ÙƒÙŠ</div>
+                            <div class="settings-item-meta">${getExpandedCategoryKeywords(c).length} كلمة للتعرف الذكي</div>
                         </div>
                     </div>
-                    <button type="button" onclick="requestDeleteCategory('${c.id}')" class="del-btn btn-press" title="Ø­Ø°Ù Ø§Ù„Ù‚Ø·Ø§Ø¹">âœ•</button>
+                    <button type="button" onclick="requestDeleteCategory('${c.id}')" class="del-btn btn-press" title="حذف القطاع">✕</button>
                 </div>`
             ).join('');
 
@@ -1557,27 +1557,27 @@
                 ? fixedExpenses.map(f => {
                     const c = getCategoryById(f.categoryId);
                     const done = f.lastAddedCycle === cycle;
-                    const amtText = f.amount > 0 ? `${f.amount.toLocaleString('en-US')} Ø¬.Ù…` : 'Ù…Ø¨Ù„Øº Ù…ØªØºÙŠØ±';
+                    const amtText = f.amount > 0 ? `${f.amount.toLocaleString('en-US')} ج.م` : 'مبلغ متغير';
                     return `<div class="settings-item">
                         <div class="settings-item-left">
                             <div class="cat-icon" style="background:${c.bg};flex-shrink:0;">${c.svg}</div>
                             <div class="settings-item-info">
                                 <div class="settings-item-title">${esc(f.title)}</div>
-                                <div class="settings-item-meta">${esc(c.name)} â€¢ ${amtText}</div>
+                                <div class="settings-item-meta">${esc(c.name)} • ${amtText}</div>
                             </div>
                         </div>
                         <div class="tx-right">
-                            <span class="status-badge ${done ? 'done' : 'pending'}">${done ? 'ØªÙ… Ù‡Ø°Ø§ Ø§Ù„Ø´Ù‡Ø±' : 'Ù…ØªØ§Ø­'}</span>
-                            <button type="button" onclick="deleteFixedExpense('${f.id}')" class="del-btn btn-press" title="Ø­Ø°Ù">âœ•</button>
+                            <span class="status-badge ${done ? 'done' : 'pending'}">${done ? 'تم هذا الشهر' : 'متاح'}</span>
+                            <button type="button" onclick="deleteFixedExpense('${f.id}')" class="del-btn btn-press" title="حذف">✕</button>
                         </div>
                     </div>`;
                 }).join('')
-                : '<div style="text-align:center;padding:14px;font-size:12px;color:var(--text-muted);">Ù„Ù… ØªÙØ¶Ù Ù…ØµØ§Ø±ÙŠÙ Ø«Ø§Ø¨ØªØ© Ø¨Ø¹Ø¯</div>';
+                : '<div style="text-align:center;padding:14px;font-size:12px;color:var(--text-muted);">لم تُضف مصاريف ثابتة بعد</div>';
         }
 
         function downloadBlob(c, f, m) { const b=new Blob([c],{type:m}), u=URL.createObjectURL(b), a=document.createElement('a'); a.href=u; a.download=f; document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(u); }
-        function exportToCSV() { if (!expenses.length) return window.showToast('Ù„Ø§ ØªÙˆØ¬Ø¯ Ø¨ÙŠØ§Ù†Ø§Øª'); let csv='\uFEFFID,Ø§Ù„ØªØ§Ø±ÙŠØ®,Ø§Ù„Ù‚Ø·Ø§Ø¹,Ø§Ù„Ù…Ø¨Ù„Øº,Ù…Ù„Ø§Ø­Ø¸Ø§Øª\n'; expenses.forEach(i=>{ const c=getCategoryById(i.categoryId); csv+=`${i.id},${i.date},${c.name},${i.amount},"${(i.note||'').replace(/"/g,'""')}"\n`; }); downloadBlob(csv,`Ù…ØµØ§Ø±ÙŠÙÙŠ_${getTodayISO()}.csv`,'text/csv;charset=utf-8;'); window.showToast('ØªÙ… Ø§Ù„ØªØ­Ù…ÙŠÙ„'); }
-        function exportToJSON() { if (!expenses.length) return window.showToast('Ù„Ø§ ØªÙˆØ¬Ø¯ Ø¨ÙŠØ§Ù†Ø§Øª'); downloadBlob(JSON.stringify(expenses,null,2),`Ù†Ø³Ø®Ø©_Ù…ØµØ§Ø±ÙŠÙÙŠ_${getTodayISO()}.json`,'application/json'); window.showToast('ØªÙ… Ø§Ù„ØªØ­Ù…ÙŠÙ„'); }
+        function exportToCSV() { if (!expenses.length) return window.showToast('لا توجد بيانات'); let csv='\uFEFFID,التاريخ,القطاع,المبلغ,ملاحظات\n'; expenses.forEach(i=>{ const c=getCategoryById(i.categoryId); csv+=`${i.id},${i.date},${c.name},${i.amount},"${(i.note||'').replace(/"/g,'""')}"\n`; }); downloadBlob(csv,`مصاريفي_${getTodayISO()}.csv`,'text/csv;charset=utf-8;'); window.showToast('تم التحميل'); }
+        function exportToJSON() { if (!expenses.length) return window.showToast('لا توجد بيانات'); downloadBlob(JSON.stringify(expenses,null,2),`نسخة_مصاريفي_${getTodayISO()}.json`,'application/json'); window.showToast('تم التحميل'); }
         function importDataFile(e) {
             const f = e.target.files[0];
             if (!f) return;
@@ -1630,31 +1630,31 @@
                     }
 
                     saveData();
-                    window.showToast(`ØªÙ… Ø§Ø³ØªÙŠØ±Ø§Ø¯ ${count} Ù…Ø¹Ø§Ù…Ù„Ø© Ø¨Ù†Ø¬Ø§Ø­`);
+                    window.showToast(`تم استيراد ${count} معاملة بنجاح`);
                 } catch (err) {
-                    window.showToast('ØªØ¹Ø°Ø± Ù‚Ø±Ø§Ø¡Ø© Ø§Ù„Ù…Ù„ÙØŒ ØªØ£ÙƒØ¯ Ù…Ù† Ø§Ù„ØµÙŠØºØ©');
+                    window.showToast('تعذر قراءة الملف، تأكد من الصيغة');
                 }
                 e.target.value = '';
             };
             r.readAsText(f);
         }
-        function restoreSampleData() { expenses = [...window.generateSampleData(), ...expenses]; saveData(); window.showToast('ØªÙ…Øª Ø¥Ø¶Ø§ÙØ© Ø§Ù„Ø£Ù…Ø«Ù„Ø©'); }
+        function restoreSampleData() { expenses = [...window.generateSampleData(), ...expenses]; saveData(); window.showToast('تمت إضافة الأمثلة'); }
         function openConfirmModal(a, label = '') {
             pendingAction = a;
             const titleEl = document.getElementById('modalTitle');
             const msgEl = document.getElementById('modalMessage');
             if (a === 'clearSample') {
-                titleEl.textContent = 'Ù…Ø³Ø­ Ø§Ù„ØªØ¬Ø±ÙŠØ¨ÙŠ';
-                msgEl.textContent = 'Ø³ÙŠØªÙ… Ø­Ø°Ù Ø§Ù„Ù…Ø¹Ø§Ù…Ù„Ø§Øª Ø§Ù„ØªØ¬Ø±ÙŠØ¨ÙŠØ© ÙÙ‚Ø·.';
+                titleEl.textContent = 'مسح التجريبي';
+                msgEl.textContent = 'سيتم حذف المعاملات التجريبية فقط.';
             } else if (a === 'clearAll') {
-                titleEl.textContent = 'Ù…Ø³Ø­ Ø§Ù„ÙƒÙ„';
-                msgEl.textContent = 'Ù‡Ù„ Ø£Ù†Øª Ù…ØªØ£ÙƒØ¯ Ù…Ù† Ù…Ø³Ø­ Ø¬Ù…ÙŠØ¹ Ø§Ù„Ù…Ø¹Ø§Ù…Ù„Ø§ØªØŸ';
+                titleEl.textContent = 'مسح الكل';
+                msgEl.textContent = 'هل أنت متأكد من مسح جميع المعاملات؟';
             } else if (a === 'deleteCategory') {
-                titleEl.textContent = 'Ø­Ø°Ù Ø§Ù„Ù‚Ø·Ø§Ø¹';
-                msgEl.textContent = `Ù‡Ù„ ØªØ±ÙŠØ¯ Ø­Ø°Ù Ù‚Ø·Ø§Ø¹ Â«${label}Â»ØŸ Ø§Ù„Ù…Ø¹Ø§Ù…Ù„Ø§Øª Ø§Ù„Ø³Ø§Ø¨Ù‚Ø© Ø³ØªØ¨Ù‚Ù‰ Ù…Ø­ÙÙˆØ¸Ø© ÙƒÙ€ Â«Ù‚Ø·Ø§Ø¹ Ù…Ø­Ø°ÙˆÙÂ».`;
+                titleEl.textContent = 'حذف القطاع';
+                msgEl.textContent = `هل تريد حذف قطاع «${label}»؟ المعاملات السابقة ستبقى محفوظة كـ «قطاع محذوف».`;
             } else if (a === 'resetCategories') {
-                titleEl.textContent = 'Ø§Ø³ØªØ¹Ø§Ø¯Ø© Ø§Ù„Ù‚Ø·Ø§Ø¹Ø§Øª Ø§Ù„Ø§ÙØªØ±Ø§Ø¶ÙŠØ©';
-                msgEl.textContent = 'Ø³ÙŠØªÙ… Ø§Ø³ØªØ¨Ø¯Ø§Ù„ Ø§Ù„Ù‚Ø·Ø§Ø¹Ø§Øª Ø§Ù„Ø­Ø§Ù„ÙŠØ© Ø¨Ø§Ù„Ù‚Ø·Ø§Ø¹Ø§Øª Ø§Ù„Ø§ÙØªØ±Ø§Ø¶ÙŠØ©.';
+                titleEl.textContent = 'استعادة القطاعات الافتراضية';
+                msgEl.textContent = 'سيتم استبدال القطاعات الحالية بالقطاعات الافتراضية.';
             }
             document.getElementById('confirmModal').classList.remove('hidden');
         }
@@ -1664,13 +1664,13 @@
                 expenses = expenses.filter(i => !i.isSample);
                 saveData();
                 if (!document.getElementById('tab-analytics').classList.contains('hidden')) renderAnalytics();
-                window.showToast('ØªÙ… Ø§Ù„Ù…Ø³Ø­');
+                window.showToast('تم المسح');
             } else if (pendingAction === 'clearAll') {
                 if (window.deleteReceiptFromCloud) expenses.forEach(x => { if (x.receiptId) window.deleteReceiptFromCloud(x.receiptId); });
                 expenses = [];
                 saveData();
                 if (!document.getElementById('tab-analytics').classList.contains('hidden')) renderAnalytics();
-                window.showToast('ØªÙ… Ø§Ù„Ù…Ø³Ø­');
+                window.showToast('تم المسح');
             } else if (pendingAction === 'deleteCategory' && pendingDeleteCategoryId) {
                 performDeleteCategory(pendingDeleteCategoryId);
             } else if (pendingAction === 'resetCategories') {
@@ -1679,7 +1679,7 @@
                 selectedAnalyticsCategoryId = null;
                 document.getElementById('selectedCategoryLabel').textContent = categories[0].name;
                 saveSettings();
-                window.showToast('ØªÙ…Øª Ø§Ø³ØªØ¹Ø§Ø¯Ø© Ø§Ù„Ù‚Ø·Ø§Ø¹Ø§Øª Ø§Ù„Ø§ÙØªØ±Ø§Ø¶ÙŠØ©');
+                window.showToast('تمت استعادة القطاعات الافتراضية');
             }
             closeConfirmModal();
         });
@@ -1693,7 +1693,7 @@
 
     <script>
     // ============ Google Drive storage (appDataFolder) ============
-    // Ø¶Ø¹ Ù‡Ù†Ø§ Ø§Ù„Ù€ OAuth Client ID Ø¨ØªØ§Ø¹Ùƒ Ù…Ù† Google Cloud Console
+    // ضع هنا الـ OAuth Client ID بتاعك من Google Cloud Console
     const GOOGLE_CLIENT_ID = '510362616034-pnm9cbfq2chu921etdf6l77mg7123vsg.apps.googleusercontent.com';
     const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.appdata https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/userinfo.profile';
     const DATA_FILE_NAME = 'masarifi-data.json';
@@ -1808,7 +1808,7 @@
             if (!driveFileId) driveFileId = await createDataFile(payload);
             else await updateDataFile(driveFileId, payload);
         } catch (e) {
-            window.showToast('ÙØ´Ù„ Ø§Ù„Ø­ÙØ¸ Ø¹Ù„Ù‰ Google Drive');
+            window.showToast('فشل الحفظ على Google Drive');
         } finally {
             saving = false;
             if (pendingSave) { pendingSave = false; flushSave(); }
@@ -1870,7 +1870,7 @@
 
         $('authScreen').classList.add('hidden');
         $('appContainer').classList.remove('hidden');
-        $('accountEmailText').textContent = profile.email || 'Ù…ØªØµÙ„ Ø¹Ø¨Ø± Ø­Ø³Ø§Ø¨ Google';
+        $('accountEmailText').textContent = profile.email || 'متصل عبر حساب Google';
         const firstName = (profile.name || '').split(' ')[0];
         if (firstName) window.updateGreetingUI(firstName);
 
@@ -1899,8 +1899,8 @@
                 await flushSave();
             }
         } catch (e) {
-            loaded = false; // Ù„Ø§ Ù†ÙƒØªØ¨ ÙÙˆÙ‚ Ø¨ÙŠØ§Ù†Ø§Øª Ù…ÙˆØ¬ÙˆØ¯Ø© Ù„Ùˆ Ø§Ù„Ù‚Ø±Ø§Ø¡Ø© ÙØ´Ù„Øª
-            window.showToast('ØªØ¹Ø°Ø± ØªØ­Ù…ÙŠÙ„ Ø§Ù„Ø¨ÙŠØ§Ù†Ø§Øª Ù…Ù† Google Drive');
+            loaded = false; // لا نكتب فوق بيانات موجودة لو القراءة فشلت
+            window.showToast('تعذر تحميل البيانات من Google Drive');
         }
     }
 
@@ -1909,19 +1909,19 @@
         loaded = false;
         $('authScreen').classList.remove('hidden');
         $('appContainer').classList.add('hidden');
-        $('googleSignInText').textContent = 'ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø¯Ø®ÙˆÙ„ Ø¨Ø­Ø³Ø§Ø¨ Google';
+        $('googleSignInText').textContent = 'تسجيل الدخول بحساب Google';
         window.setSettingsFromCloud({});
         window.setExpensesFromCloud([]);
     }
 
     async function signIn() {
-        $('googleSignInText').textContent = 'Ø¬Ø§Ø±ÙŠ ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø¯Ø®ÙˆÙ„...';
+        $('googleSignInText').textContent = 'جاري تسجيل الدخول...';
         try {
             await requestToken(localStorage.getItem(LS_HINT) ? '' : 'consent');
             await startSession();
         } catch (err) {
-            $('googleSignInText').textContent = 'ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø¯Ø®ÙˆÙ„ Ø¨Ø­Ø³Ø§Ø¨ Google';
-            window.showToast('ØªØ¹Ø°Ø± ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø¯Ø®ÙˆÙ„');
+            $('googleSignInText').textContent = 'تسجيل الدخول بحساب Google';
+            window.showToast('تعذر تسجيل الدخول');
         }
     }
 
