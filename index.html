@@ -342,11 +342,16 @@
                 <div class="filter-row">
                     <button type="button" data-period="today" class="filter-pill btn-press">اليوم</button>
                     <button type="button" data-period="week" class="filter-pill btn-press">هذا الأسبوع</button>
-                    <button type="button" data-period="month" class="filter-pill active btn-press">هذا الشهر</button>
+                    <button type="button" data-period="month" class="filter-pill active btn-press">شهري</button>
                     <button type="button" data-period="year" class="filter-pill btn-press">هذه السنة</button>
                     <button type="button" data-period="all" class="filter-pill btn-press">الكل</button>
                 </div>
                 <div id="analyticsPeriodNote" class="period-note hidden"></div>
+                <div id="cycleBox" class="card">
+                    <div class="form-group"><label for="cycleSelect" class="form-label">الشهر</label><select id="cycleSelect" class="form-control" onchange="selectedCycle=this.value;compareCycle=null;renderAnalytics()"></select></div>
+                    <div class="form-group"><label for="compareSelect" class="form-label">قارن مع</label><select id="compareSelect" class="form-control" onchange="compareCycle=this.value;renderAnalytics()"></select></div>
+                    <div id="compareResult"></div>
+                </div>
                 <div class="kpi-grid">
                     <div class="kpi-card"><div class="kpi-label">إجمالي الصرف</div><div id="kpiTotal" class="kpi-val">0 ج.م</div></div>
                     <div class="kpi-card"><div class="kpi-label">أعلى قطاع صرفاً</div><div id="kpiTopCategory" class="kpi-val" style="font-size:14px;">-</div></div>
@@ -394,6 +399,13 @@
                 <div class="card">
                     <h2 style="font-size:15px;font-weight:900;margin-bottom:4px;">النسخ الاحتياطي وتصدير البيانات</h2>
                     <p style="font-size:12px;color:var(--text-muted);margin-bottom:14px;">بياناتك محفوظة سحابياً ومشفرة لحسابك فقط.</p>
+                    <button type="button" onclick="exportFullBackup()" class="action-tile emerald btn-press">
+                        <div><div style="font-size:14px;font-weight:800;">⬇️ حفظ نسخة كاملة (مع الصور)</div><div style="font-size:11px;opacity:0.9;">ملف ZIP فيه جدول Excel وصور الفواتير</div></div>
+                    </button>
+                    <label class="action-tile neutral btn-press" style="cursor:pointer;">
+                        <div><div style="font-size:14px;font-weight:800;">⬆️ استرجاع نسخة كاملة</div><div style="font-size:11px;opacity:0.8;">اختار ملف ZIP زي ما هو</div></div>
+                        <input type="file" accept=".zip" style="display:none" onchange="importFullBackup(event)">
+                    </label>
                     <button type="button" onclick="exportToCSV()" class="action-tile emerald btn-press">
                         <div><div style="font-size:14px;font-weight:800;">تصدير إلى Excel (CSV)</div><div style="font-size:11px;opacity:0.9;">يدعم العربية بالكامل</div></div>
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -423,7 +435,7 @@
                     <h2 style="font-size:15px;font-weight:900;margin-bottom:4px;">بداية الشهر المالي (تاريخ القبض)</h2>
                     <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">حدّد تاريخ بداية التقرير الشهري حسب موعد قبض المرتب هذا الشهر. إن تُرك فارغاً سيبدأ التقرير من أول الشهر الميلادي.</p>
                     <div class="form-group">
-                        <label for="monthStartDateInput" class="form-label">تاريخ بداية الشهر الحالي</label>
+                        <label for="monthStartDateInput" class="form-label">يوم القبض (سجّله كل شهر، وتقدر تسجل شهور فاتت)</label>
                         <input type="date" id="monthStartDateInput" class="form-control">
                     </div>
                     <div class="btn-row">
@@ -614,6 +626,7 @@
 
         let categories = DEFAULT_CATEGORIES.map(hydrateCategory);
         let monthStartDate = '';
+        let paydays = {}; // { 'YYYY-MM': 'YYYY-MM-DD' } يوم قبض كل شهر
         let fixedExpenses = [];
         let selectedFixedExpenseId = null;
         let newCatColor = COLOR_PRESETS[7];
@@ -623,7 +636,7 @@
         function getCategoryById(id) { return categories.find(x => x.id === id) || DELETED_CAT_FALLBACK; }
         function getTodayISO() { const n = new Date(); return new Date(n - n.getTimezoneOffset() * 60000).toISOString().split('T')[0]; }
         function getDaysAgoISO(d) { const dt = new Date(); dt.setDate(dt.getDate() - d); return new Date(dt - dt.getTimezoneOffset() * 60000).toISOString().split('T')[0]; }
-        function getCurrentCycleKey() { return getTodayISO().slice(0, 7); }
+        function getCurrentCycleKey() { return cycleKeyOf(getTodayISO()); }
 
         window.generateSampleData = () => [
             { id: 's1', amount: 850, categoryId: 'tennis', note: 'تدريب تنس الأولاد', date: getTodayISO(), isSample: true },
@@ -658,6 +671,9 @@
                 selectedCategoryId = categories[0].id;
             }
             monthStartDate = typeof d.monthStartDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d.monthStartDate) ? d.monthStartDate : '';
+            paydays = {};
+            Object.values(d.paydays || {}).forEach(v => { if (/^\d{4}-\d{2}-\d{2}$/.test(v)) paydays[v.slice(0, 7)] = v; });
+            if (monthStartDate && !paydays[monthStartDate.slice(0, 7)]) paydays[monthStartDate.slice(0, 7)] = monthStartDate;
             fixedExpenses = Array.isArray(d.fixedExpenses) ? d.fixedExpenses.filter(f => f && f.title) : [];
             selectedFixedExpenseId = null;
 
@@ -700,6 +716,7 @@
                 window.syncSettingsToCloud({
                     categories: serializeCategories(),
                     monthStartDate,
+                    paydays,
                     fixedExpenses
                 });
             }
@@ -1312,8 +1329,7 @@
                 const d = new Date(i.date + 'T00:00:00');
                 if (p === 'week') { const w = new Date(); w.setDate(n.getDate()-7); w.setHours(0,0,0,0); return d >= w; }
                 if (p === 'month') {
-                    if (monthStartDate) return i.date >= monthStartDate;
-                    return d.getMonth() === n.getMonth() && d.getFullYear() === n.getFullYear();
+                    return cycleKeyOf(i.date) === cycleKeyOf(t);
                 }
                 return d.getFullYear() === n.getFullYear();
             });
@@ -1322,7 +1338,7 @@
             document.getElementById('headerMonthTotal').textContent = filterByPeriod('month').reduce((s,i)=>s+i.amount,0).toLocaleString('en-US');
             const rangeEl = document.getElementById('headerMonthRange');
             if (monthStartDate) {
-                rangeEl.textContent = `بداية من ${monthStartDate}`;
+                rangeEl.textContent = `بداية من ${cycleStart(cycleKeyOf(getTodayISO()))}`;
                 rangeEl.classList.remove('hidden');
             } else {
                 rangeEl.classList.add('hidden');
@@ -1333,16 +1349,83 @@
         function toggleCatFilter(id) { selectedAnalyticsCategoryId = selectedAnalyticsCategoryId === id ? null : id; renderAnalytics(); }
         function clearCategoryFilter() { selectedAnalyticsCategoryId = null; renderAnalytics(); }
 
+        // ================= الشهور حسب يوم القبض =================
+        let selectedCycle = '', compareCycle = null; // null = الشهر السابق تلقائياً، '' = بدون مقارنة
+        const pad2 = n => String(n).padStart(2, '0');
+        // لو الشهر مالوش يوم قبض مسجل، نقدّره من أقرب شهر مسجل قبله
+        function paydayDay(key) {
+            const keys = Object.keys(paydays).sort();
+            if (!keys.length) return 1;
+            const near = keys.filter(k => k <= key).pop() || keys[0];
+            return Number(paydays[near].slice(8, 10));
+        }
+        function cycleStart(key) { // key = YYYY-MM (شهر بداية الفترة)
+            if (paydays[key]) return paydays[key];
+            const [y, m] = key.split('-').map(Number);
+            return `${key}-${pad2(Math.min(paydayDay(key), new Date(y, m, 0).getDate()))}`;
+        }
+        function shiftCycle(key, n) {
+            const [y, m] = key.split('-').map(Number), d = new Date(y, m - 1 + n, 1);
+            return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}`;
+        }
+        function cycleKeyOf(date) { const k = date.slice(0, 7); return date >= cycleStart(k) ? k : shiftCycle(k, -1); }
+        function cycleEnd(key) {
+            const d = new Date(cycleStart(shiftCycle(key, 1)) + 'T00:00:00'); d.setDate(d.getDate() - 1);
+            return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+        }
+        function cycleItems(key) { return expenses.filter(i => cycleKeyOf(i.date) === key); }
+        function cycleLabel(key) {
+            const fmt = s => new Date(s + 'T00:00:00').toLocaleDateString('ar-EG-u-nu-latn', { day: 'numeric', month: 'short' });
+            const name = new Date(key + '-01T00:00:00').toLocaleDateString('ar-EG-u-nu-latn', { month: 'long', year: 'numeric' });
+            return !Object.keys(paydays).length ? name : `${fmt(cycleStart(key))} – ${fmt(cycleEnd(key))} ${cycleEnd(key).slice(0, 4)}`;
+        }
+        function renderCyclePickers() {
+            const box = document.getElementById('cycleBox');
+            box.classList.toggle('hidden', currentPeriod !== 'month');
+            if (currentPeriod !== 'month') return;
+            const now = cycleKeyOf(getTodayISO());
+            const keys = [...new Set([now, shiftCycle(now, -1), ...expenses.map(i => cycleKeyOf(i.date))])].sort().reverse();
+            if (!keys.includes(selectedCycle)) selectedCycle = now;
+            const cmp = compareCycle === null ? shiftCycle(selectedCycle, -1) : compareCycle;
+            if (cmp && !keys.includes(cmp)) keys.push(cmp);
+            const opts = sel => keys.map(k => `<option value="${k}" ${k === sel ? 'selected' : ''}>${cycleLabel(k)}${k === now ? ' (الحالي)' : ''}</option>`).join('');
+            document.getElementById('cycleSelect').innerHTML = opts(selectedCycle);
+            document.getElementById('compareSelect').innerHTML = `<option value="">بدون مقارنة</option>` + opts(cmp);
+
+            const out = document.getElementById('compareResult');
+            if (!cmp || cmp === selectedCycle) { out.innerHTML = ''; return; }
+            const a = cycleItems(selectedCycle), b = cycleItems(cmp), sum = l => l.reduce((s, i) => s + i.amount, 0);
+            const money = v => `${Math.round(v * 100) / 100}`.replace(/\B(?=(\d{3})+(?!\d)(?=[^.]*(\.|$)))/g, ',');
+            const delta = (x, y) => {
+                const d = x - y;
+                if (Math.abs(d) < 0.005) return '<span style="color:var(--text-muted);">بدون تغيير</span>';
+                const pct = y > 0 ? ` (${Math.round(Math.abs(d) / y * 100)}%)` : '';
+                return `<span style="color:${d > 0 ? 'var(--danger)' : 'var(--accent)'};font-weight:900;">${d > 0 ? '▲ زيادة' : '▼ أقل'} ${money(Math.abs(d))}${pct}</span>`;
+            };
+            const row = (title, x, y) => `<div style="padding:8px 0;border-top:1px solid var(--border-color);font-size:12px;"><div style="display:flex;justify-content:space-between;gap:8px;"><strong>${title}</strong>${delta(x, y)}</div><div style="color:var(--text-muted);">${money(x)} ج.م مقابل ${money(y)} ج.م</div></div>`;
+            let html = row('الإجمالي', sum(a), sum(b));
+            if (selectedCycle === now && cmp < now) { // مقارنة عادلة لنفس عدد الأيام
+                const days = Math.round((new Date(getTodayISO()) - new Date(cycleStart(now))) / 86400000);
+                const limit = new Date(new Date(cycleStart(cmp)).getTime() + days * 86400000).toISOString().slice(0, 10);
+                html += row(`لنفس المدة (أول ${days + 1} يوم)`, sum(a.filter(i => i.date <= getTodayISO())), sum(b.filter(i => i.date <= limit)));
+            }
+            const byCat = list => list.reduce((m, i) => { const n = getCategoryById(i.categoryId).name; m[n] = (m[n] || 0) + i.amount; return m; }, {});
+            const ca = byCat(a), cb = byCat(b);
+            [...new Set([...Object.keys(ca), ...Object.keys(cb)])].sort((x, y) => (ca[y] || 0) - (ca[x] || 0)).forEach(n => html += row(esc(n), ca[n] || 0, cb[n] || 0));
+            out.innerHTML = html;
+        }
+
         function renderAnalytics() {
+            renderCyclePickers();
             const pNote = document.getElementById('analyticsPeriodNote');
             if (currentPeriod === 'month' && monthStartDate) {
-                pNote.textContent = `📅 التقرير الشهري يبدأ من: ${monthStartDate}`;
+                pNote.textContent = paydays[selectedCycle] ? `📅 يوم القبض للشهر ده: ${paydays[selectedCycle]}` : `📅 يوم قبض تقديري: ${cycleStart(selectedCycle)} (سجّل التاريخ الفعلي من الإعدادات)`;
                 pNote.classList.remove('hidden');
             } else {
                 pNote.classList.add('hidden');
             }
 
-            const items = filterByPeriod(currentPeriod), total = items.reduce((s,i)=>s+i.amount,0);
+            const items = currentPeriod === 'month' ? cycleItems(selectedCycle) : filterByPeriod(currentPeriod), total = items.reduce((s,i)=>s+i.amount,0);
             const tot = {};
             let deletedTotal = 0;
             categories.forEach(c => tot[c.id] = 0);
@@ -1478,12 +1561,23 @@
 
         function saveMonthStartDate() {
             const val = document.getElementById('monthStartDateInput').value;
-            monthStartDate = val && /^\d{4}-\d{2}-\d{2}$/.test(val) ? val : '';
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(val)) return window.showToast('اختار تاريخ القبض الأول');
+            paydays[val.slice(0, 7)] = val;
+            monthStartDate = Object.values(paydays).sort().pop();
             saveSettings();
-            window.showToast(monthStartDate ? `يبدأ التقرير الشهري من ${monthStartDate}` : 'تم الرجوع لأول الشهر الميلادي');
+            window.showToast(`تم تسجيل يوم القبض: ${val}`);
+        }
+
+        function deletePayday(key) {
+            delete paydays[key];
+            monthStartDate = Object.values(paydays).sort().pop() || '';
+            saveSettings();
+            window.showToast('تم حذف يوم القبض');
         }
 
         function resetMonthStartDate() {
+            if (Object.keys(paydays).length && !confirm('هيتم مسح كل أيام القبض المسجلة. متأكد؟')) return;
+            paydays = {};
             monthStartDate = '';
             document.getElementById('monthStartDateInput').value = '';
             saveSettings();
@@ -1527,9 +1621,10 @@
 
         function renderSettings() {
             document.getElementById('monthStartDateInput').value = monthStartDate || '';
-            document.getElementById('monthStartStatus').textContent = monthStartDate
-                ? `✅ التقرير الشهري الحالي يبدأ من: ${monthStartDate}`
-                : `ℹ️ التقرير الشهري يبدأ من أول الشهر الميلادي (${getCurrentCycleKey()}-01)`;
+            const saved = Object.keys(paydays).sort().reverse();
+            document.getElementById('monthStartStatus').innerHTML = saved.length
+                ? saved.map(k => `<div style="display:flex;justify-content:space-between;align-items:center;padding:4px 0;"><span>✅ قبض ${k}: ${paydays[k]}</span><button type="button" onclick="deletePayday('${k}')" class="del-btn btn-press" title="حذف">✕</button></div>`).join('')
+                : 'ℹ️ مفيش يوم قبض مسجل، الشهر بيبدأ من أول الشهر الميلادي';
 
             renderColorPicker();
             renderIconPicker();
@@ -1573,6 +1668,117 @@
                     </div>`;
                 }).join('')
                 : '<div style="text-align:center;padding:14px;font-size:12px;color:var(--text-muted);">لم تُضف مصاريف ثابتة بعد</div>';
+        }
+
+        // ================= نسخة كاملة: البيانات + صور الفواتير (ZIP) =================
+        const CRC_TABLE = Array.from({ length: 256 }, (_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
+        function crc32(u8) { let c = 0xFFFFFFFF; for (let i = 0; i < u8.length; i++) c = CRC_TABLE[(c ^ u8[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+        function makeZip(files) { // files: [{name, data: Uint8Array}] بدون ضغط
+            const enc = new TextEncoder(), parts = [], central = [];
+            let offset = 0, centralSize = 0;
+            const rec = (size, fields) => { const b = new Uint8Array(size), v = new DataView(b.buffer); fields.forEach(([o, n, val]) => n === 4 ? v.setUint32(o, val, true) : v.setUint16(o, val, true)); return b; };
+            files.forEach(f => {
+                const name = enc.encode(f.name), crc = crc32(f.data), len = f.data.length;
+                const local = rec(30, [[0,4,0x04034b50],[4,2,20],[6,2,0x0800],[12,2,33],[14,4,crc],[18,4,len],[22,4,len],[26,2,name.length]]);
+                const cen = rec(46, [[0,4,0x02014b50],[4,2,20],[6,2,20],[8,2,0x0800],[14,2,33],[16,4,crc],[20,4,len],[24,4,len],[28,2,name.length],[42,4,offset]]);
+                parts.push(local, name, f.data); central.push(cen, name);
+                offset += 30 + name.length + len; centralSize += 46 + name.length;
+            });
+            const end = rec(22, [[0,4,0x06054b50],[8,2,files.length],[10,2,files.length],[12,4,centralSize],[16,4,offset]]);
+            return new Blob([...parts, ...central, end], { type: 'application/zip' });
+        }
+        async function readZip(blob) {
+            const u8 = new Uint8Array(await blob.arrayBuffer()), v = new DataView(u8.buffer), dec = new TextDecoder();
+            let e = u8.length - 22;
+            while (e >= 0 && v.getUint32(e, true) !== 0x06054b50) e--;
+            if (e < 0) throw new Error('not a zip');
+            const count = v.getUint16(e + 10, true), out = {};
+            let p = v.getUint32(e + 16, true);
+            for (let i = 0; i < count; i++) {
+                const method = v.getUint16(p + 10, true), size = v.getUint32(p + 20, true), n = v.getUint16(p + 28, true), skip = v.getUint16(p + 30, true) + v.getUint16(p + 32, true), lo = v.getUint32(p + 42, true);
+                const name = dec.decode(u8.subarray(p + 46, p + 46 + n));
+                const start = lo + 30 + v.getUint16(lo + 26, true) + v.getUint16(lo + 28, true);
+                let data = u8.slice(start, start + size);
+                if (method === 8) data = new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+                out[name] = data;
+                p += 46 + n + skip;
+            }
+            return out;
+        }
+
+        let backupBusy = false;
+        async function exportFullBackup() {
+            if (backupBusy) return;
+            if (!expenses.length) return window.showToast('لا توجد بيانات');
+            backupBusy = true;
+            try {
+                const enc = new TextEncoder(), files = [], list = [];
+                let csv = '\uFEFFID,التاريخ,القطاع,المبلغ,ملاحظات,صورة الفاتورة\n', failed = 0, done = 0;
+                const q = t => `"${String(t).replace(/"/g, '""')}"`;
+                const total = expenses.filter(x => x.receiptId).length;
+                for (const x of [...expenses]) {
+                    const item = { ...x };
+                    delete item.receiptId;
+                    if (x.receiptId) {
+                        window.showToast(`جاري تجهيز الصور ${++done} من ${total}...`);
+                        try {
+                            const url = await window.loadReceiptFromCloud(x.receiptId);
+                            item.receiptFile = `receipts/${x.id}.jpg`;
+                            files.push({ name: item.receiptFile, data: new Uint8Array(await (await fetch(url)).arrayBuffer()) });
+                        } catch (e) { delete item.receiptFile; failed++; }
+                    }
+                    list.push(item);
+                    csv += `${x.id},${x.date},${q(getCategoryById(x.categoryId).name)},${x.amount},${q(x.note || '')},${item.receiptFile || ''}\n`;
+                }
+                if (failed && !confirm(`تعذر تحميل ${failed} صورة. تكمل النسخة من غيرها؟`)) return;
+                const data = { app: 'masarifi', expenses: list, categories: serializeCategories(), fixedExpenses, monthStartDate, paydays };
+                files.unshift({ name: 'data.json', data: enc.encode(JSON.stringify(data, null, 2)) }, { name: 'expenses.csv', data: enc.encode(csv) });
+                downloadBlob(makeZip(files), `مصاريفي_${getTodayISO()}.zip`, 'application/zip');
+                window.showToast('تم تحميل النسخة الكاملة');
+            } finally { backupBusy = false; }
+        }
+
+        async function importFullBackup(event) {
+            const input = event.target, f = input.files && input.files[0];
+            if (!f || backupBusy) return;
+            backupBusy = true;
+            try {
+                const zip = await readZip(f);
+                const data = JSON.parse(new TextDecoder().decode(zip['data.json']));
+                if (data.app !== 'masarifi' || !Array.isArray(data.expenses)) throw new Error('bad backup');
+
+                (data.categories || []).forEach(c => { if (!categories.some(k => k.id === c.id)) categories.push(hydrateCategory(c)); });
+                (data.fixedExpenses || []).forEach(x => { if (!fixedExpenses.some(k => k.id === x.id)) fixedExpenses.push(x); });
+                Object.values({ a: data.monthStartDate, ...(data.paydays || {}) }).forEach(v => { if (/^\d{4}-\d{2}-\d{2}$/.test(v) && !paydays[v.slice(0, 7)]) paydays[v.slice(0, 7)] = v; });
+                monthStartDate = Object.values(paydays).sort().pop() || '';
+
+                let added = 0, failed = 0, n = 0;
+                for (const item of data.expenses) {
+                    const { receiptFile, receiptId: _old, ...x } = item;
+                    x.amount = parseFloat(x.amount);
+                    x.id = String(x.id).replace(/[^\w-]/g, '');
+                    if (!(x.amount > 0) || !x.id) continue;
+                    const existing = expenses.find(k => k.id === x.id);
+                    if (existing && (existing.receiptId || !receiptFile)) continue; // موجود بالفعل
+                    let receiptId = null;
+                    if (receiptFile) {
+                        window.showToast(`جاري استرجاع البيانات ${++n}...`);
+                        try {
+                            if (!zip[receiptFile]) throw new Error('missing photo');
+                            receiptId = await window.uploadReceiptToCloud(new Blob([zip[receiptFile]], { type: 'image/jpeg' }), x.id);
+                        } catch (e) { failed++; continue; }
+                    }
+                    if (existing) existing.receiptId = receiptId;
+                    else expenses.push(receiptId ? { ...x, receiptId } : x);
+                    added++;
+                }
+                expenses.sort((a, b) => String(b.date).localeCompare(String(a.date)));
+                saveData();
+                saveSettings();
+                window.showToast(failed ? `تم استرجاع ${added}، وتعذر ${failed}. استورد الملف تاني` : `تم استرجاع ${added} معاملة`);
+            } catch (e) {
+                window.showToast('تعذر قراءة النسخة، اختار ملف ZIP من التطبيق');
+            } finally { backupBusy = false; input.value = ''; }
         }
 
         function downloadBlob(c, f, m) { const b=new Blob([c],{type:m}), u=URL.createObjectURL(b), a=document.createElement('a'); a.href=u; a.download=f; document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(u); }
@@ -1706,7 +1912,7 @@
     let accessToken = null;
     let tokenExpiry = 0;
     let driveFileId = null;
-    let cloudState = { displayName: '', expenses: [], categories: null, monthStartDate: '', fixedExpenses: [] };
+    let cloudState = { displayName: '', expenses: [], categories: null, monthStartDate: '', paydays: {}, fixedExpenses: [] };
     let saveTimer = null;
     let saving = false;
     let pendingSave = false;
@@ -1884,6 +2090,7 @@
                     expenses: Array.isArray(d.expenses) ? d.expenses : [],
                     categories: Array.isArray(d.categories) ? d.categories : null,
                     monthStartDate: d.monthStartDate || '',
+                    paydays: d.paydays || {},
                     fixedExpenses: Array.isArray(d.fixedExpenses) ? d.fixedExpenses : []
                 };
                 if (cloudState.displayName) window.updateGreetingUI(cloudState.displayName);
@@ -1892,7 +2099,7 @@
                 loaded = true;
             } else {
                 const starter = window.generateSampleData();
-                cloudState = { displayName: firstName || '', expenses: starter, categories: null, monthStartDate: '', fixedExpenses: [] };
+                cloudState = { displayName: firstName || '', expenses: starter, categories: null, monthStartDate: '', paydays: {}, fixedExpenses: [] };
                 window.setSettingsFromCloud({});
                 window.setExpensesFromCloud(starter);
                 loaded = true;
